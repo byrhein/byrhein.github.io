@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Rhein — Work &amp; Skills 展廊</title>
+  <link rel="icon" href="assets/rhein-snake-symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="work-gallery-demo.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('rhein-theme') || 'light'; } catch {}
+  </script>
+  <script type="module" src="work-gallery-demo.js"></script>
+</head>
+<body class="orbit-page">
+  <header class="orbit-header">
+    <a href="./#top" class="orbit-signature"><img src="assets/rhein-snake-symbol.svg" class="rhein-symbol" alt="">Rhein Lee</a>
+    <nav aria-label="展廊导航">
+      <a href="./#about">About</a>
+      <a href="./" class="gallery-switch" aria-label="切换到网页视图"><i aria-hidden="true"></i>网页视图</a>
+    </nav>
+  </header>
+  <main class="orbit-main">
+    <div class="orbit-stage" tabindex="0" role="region" aria-label="Work 与 Skills 环形展廊，滑动鼠标、滚动或按左右方向键切换">
+      <h1 class="orbit-motto"><span>Keep</span><span>pushing.</span></h1>
+    </div>
+    <footer class="orbit-caption">
+      <div class="orbit-meta"><span id="orbit-category">Work &amp; Skills</span><span id="orbit-count"></span></div>
+      <div class="orbit-detail" aria-live="polite" aria-atomic="true">
+        <h2><a id="orbit-link"><span></span><small aria-hidden="true">↗</small></a></h2>
+        <p id="orbit-description"></p>
+      </div>
+      <p class="orbit-hint"><span class="mouse-hint">移动鼠标或滚动浏览</span><span class="touch-hint">滑动浏览</span></p>
+    </footer>
+  </main>
+</body>
+</html>

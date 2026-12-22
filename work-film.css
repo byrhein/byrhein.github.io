@@ -1,0 +1,163 @@
+:is(#video, #work) .pcard:has(:is(.work-film-demo, .work-project-demo)) { grid-template-columns: 1.45fr 1fr; gap: 28px; padding: 26px; }
+:is(#video, #work) .pcard:has(:is(.work-film-demo, .work-project-demo)) .pinfo { padding: 0; }
+.work-film-demo { height: auto; max-width: none; margin: 0; aspect-ratio: 16 / 9; }
+.work-film-frame { position: absolute; inset: 0; overflow: hidden; background: #f7f5f5; border-radius: 8px; }
+.work-film, .work-film-cover { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.work-film { opacity: 0; transition: opacity .2s ease; }
+.work-film-demo[data-state="playing"] .work-film { opacity: 1; }
+.work-film-cover { pointer-events: none; }
+:is(#video, #work) .pcard:has(.work-film-portrait) { padding-block: 14px; }
+.work-film-portrait { display: grid; justify-items: center; height: 270px; aspect-ratio: auto; pointer-events: none; }
+.work-film-portrait .work-film-frame { position: relative; height: 100%; aspect-ratio: 9 / 16; pointer-events: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .work-film-portrait[data-state="playing"] .work-film-cover { transition: opacity .2s ease; }
+}
+.work-film-demo[data-state="playing"] .work-film-cover { opacity: 0; }
+.work-film-demo[data-state="cover"] .work-film-cover { opacity: 1; transform: none; transition: none; }
+.work-film-controls { position: absolute; right: 10px; bottom: 10px; z-index: 2; opacity: 0; transition: opacity .2s ease; }
+.work-film-controls[hidden] { display: none; }
+.work-film-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 30%); border-radius: 50%; background: rgb(20 20 28 / 65%); color: #fff; font-size: 17px; cursor: pointer; }
+.work-film-toggle:hover { background: rgb(20 20 28 / 85%); }
+.work-film-toggle:disabled { opacity: .4; cursor: default; }
+.work-film-frame:is(:hover, :focus-within) .work-film-controls { opacity: 1; }
+:is(#video, #work) .pcard:has(:is(.work-film-demo, .work-project-demo)) h3 { font-family: Manrope, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: clamp(24px, 3.4vw, 28px); letter-spacing: -.04em; }
+.work-project-demo { position: relative; display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 16 / 9; overflow: hidden; background: transparent; }
+.work-project-demo img { display: block; width: auto; max-width: 100%; height: 300px; min-height: 0; object-fit: contain; transition: transform .65s var(--ease); }
+.winter-diary-prototype { display: block; width: 100%; height: 100%; border: 0; background: transparent; pointer-events: none; }
+.winter-diary-gallery { position: absolute; inset: 0; z-index: 3; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.winter-diary-prototype { transition: filter .3s ease; }
+.winter-diary-card-gallery-visible .winter-diary-prototype { filter: blur(2px); }
+.winter-diary-card-image-open .winter-diary-prototype, .winter-diary-card-image-open .winter-diary-gallery img { filter: blur(2.5px); }
+.winter-diary-gallery img { position: absolute; left: var(--x); top: var(--y); width: clamp(72px, 17.5%, 148px); height: auto; aspect-ratio: 3 / 4; object-fit: contain; background: #f8f7f4; border: 1px solid rgb(255 255 255 / 78%); border-radius: 5px; box-shadow: 0 15px 35px rgb(0 0 0 / 20%); opacity: 0; cursor: zoom-in; outline: none; transform: translate(-50%, -50%) rotate(var(--r)) scale(.72); transition: opacity .46s ease, transform .72s cubic-bezier(.22, 1, .36, 1), filter .3s ease; }
+.winter-diary-gallery img:nth-child(1) { transition-delay: 60ms; }
+.winter-diary-gallery img:nth-child(2) { transition-delay: 110ms; }
+.winter-diary-gallery img:nth-child(3) { transition-delay: 150ms; }
+.winter-diary-gallery img:nth-child(4) { transition-delay: 190ms; }
+.winter-diary-gallery img:nth-child(5) { transition-delay: 230ms; }
+.winter-diary-gallery img:nth-child(1) { --x: 11%; --y: 48%; --r: -7deg; }
+.winter-diary-gallery img:nth-child(2) { --x: 30%; --y: 55%; --r: -3deg; }
+.winter-diary-gallery img:nth-child(3) { --x: 50%; --y: 45%; --r: 5deg; }
+.winter-diary-gallery img:nth-child(4) { --x: 70%; --y: 54%; --r: 7deg; }
+.winter-diary-gallery img:nth-child(5) { --x: 89%; --y: 47%; --r: 3deg; }
+.winter-diary-card-gallery-visible .winter-diary-gallery { opacity: 1; pointer-events: auto; }
+.winter-diary-card-gallery-visible .winter-diary-gallery img { opacity: .96; transform: translate(-50%, -50%) rotate(var(--r)) scale(1); }
+.winter-diary-gallery img:focus-visible { box-shadow: 0 0 0 3px var(--ink), 0 15px 35px rgb(0 0 0 / 20%); }
+.winter-diary-lightbox { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: 28px; background: rgb(12 12 14 / 16%); opacity: 1; transition: opacity .25s ease; }
+.winter-diary-lightbox[hidden] { display: none; }
+.winter-diary-lightbox-image { display: block; width: auto; max-width: min(78vw, 420px); min-height: 0; height: auto; max-height: 82vh; aspect-ratio: auto; object-fit: contain; border-radius: 7px; box-shadow: 0 22px 55px rgb(0 0 0 / 35%); }
+.winter-diary-lightbox-close { position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgb(255 255 255 / 48%); border-radius: 50%; background: rgb(0 0 0 / 20%); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.winter-diary-open { position: absolute; right: 12px; bottom: 12px; z-index: 4; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: color-mix(in srgb, var(--bg) 86%, transparent); color: var(--t2); font-size: 16px; opacity: 0; transition: opacity .25s ease, transform .35s var(--ease); cursor: pointer; }
+.work-project-demo:hover .winter-diary-open, .work-project-demo:focus-within .winter-diary-open { opacity: 1; }
+.winter-diary-open:hover { transform: translate(2px, -2px); }
+@media (hover: hover) and (pointer: fine) {
+  .work-project-demo > img { transition: transform .65s var(--ease); }
+  .work-project-demo:hover > img { transform: scale(1.025); }
+}
+.work-project-demo:focus-visible > img { transform: scale(1.025); }
+#antonelli-film-card .work-film-demo { height: auto; aspect-ratio: 16 / 9; }
+#antonelli-film-card .work-film-frame { background: transparent; }
+#antonelli-film-card .work-film-cover { transform: scale(.96); transition: opacity .4s ease; }
+#antonelli-film-card .work-film-demo[data-state="playing"] .work-film-cover { transform: scale(.96); }
+#antonelli-film-card .work-film-demo[data-state="cover"] .work-film-cover { transform: scale(.96); transition: opacity .4s ease; }
+#porsche-showroom-card .work-film-frame { background: #050505; }
+.showroom-orbit-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+[data-orbit-visible] .showroom-orbit-film { opacity: 1; }
+#porsche-showroom-card [data-orbit-visible] .work-film-cover { opacity: 0; }
+[data-cover-dissolve] .work-film { opacity: 1; transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .work-film-demo[data-cover-dissolve][data-state] .work-film-cover {
+    transition: opacity 240ms cubic-bezier(.2,0,.38,.9);
+  }
+}
+:is(#video, #work) .pinfo h3 { line-height: 1.25; background: none; }
+:is(#video, #work) .work-title-ink {
+  background: linear-gradient(var(--card-title-highlight), var(--card-title-highlight)) no-repeat 0 68% / 0 42%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size .6s var(--ease);
+}
+:is(#video, #work) .work-title-ink [lang="zh-CN"] {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: .9em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+:is(#video, #work) .pcard:focus-within .work-title-ink { background-size: 100% 42%; }
+@media (hover: hover) and (pointer: fine) {
+  :is(#video, #work) .card-hitbox:hover .work-title-ink { background-size: 100% 42%; }
+}
+:is(#video, #work) .ptitle { margin-bottom: 14px; }
+:is(#video, #work) .pinfo p { line-height: 1.78; }
+.showroom-preview-page {
+  display: block;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--showroom-width, 1440px);
+  height: var(--showroom-height, 810px);
+  border: 0;
+  pointer-events: none;
+  transform-origin: top left;
+  transform: scale(var(--showroom-scale));
+}
+[data-showroom-preview] .work-film-frame:popover-open {
+  position: fixed; inset: auto; padding: 0; margin: 0; border: 0; max-width: none; max-height: none;
+}
+.work-film-frame:popover-open::backdrop { background: transparent; }
+.work-film-frame:popover-open .showroom-preview-page { pointer-events: auto; }
+.work-film-frame:popover-open :is(.work-film-open,.work-film-controls) { display: none; }
+.showroom-return {
+  position: absolute; top: 6px; left: 8px; z-index: 3; padding: 5px 11px;
+  background: #131313e8; color: #eee; border: 1px solid #ffffff40; border-radius: 20px;
+  font: 12px/1.4 Arial,"PingFang SC",sans-serif; cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  #porsche-showroom-card .work-film-frame .work-film-cover { transition: none; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-showroom-preview] .work-film-frame:hover .work-film-controls:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+#porsche-showroom-card .work-film-cover { transition: opacity .14s linear; }
+#porsche-showroom-card .work-film-demo[data-state="cover"] .work-film-cover { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #remotion-film-card .work-film-demo[data-state="cover"] .work-film-cover,
+  #rea-film-card .work-film-demo[data-state="cover"] .work-film-cover,
+  #lingge-card .work-film-demo[data-state="cover"] .work-film-cover,
+  #lily-film-card .work-film-demo[data-state="cover"] .work-film-cover {
+    animation: work-film-cover-settle .9s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  @keyframes work-film-cover-settle {
+    0% { transform: scale(.96); }
+    68% { transform: scale(1.04); }
+    84% { transform: scale(.99); }
+    100% { transform: scale(1); }
+  }
+}
+@media (hover: none) { .work-film-controls { opacity: 1; } }
+@media (max-width: 760px) {
+  :is(#video, #work) .pcard:has(:is(.work-film-demo, .work-project-demo)) { grid-template-columns: 1fr; gap: 24px; padding: 16px 16px 24px; }
+  :is(#video, #work) .pcard:has(:is(.work-film-demo, .work-project-demo)) .ptitle { margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .work-film-cover { transition: none; transform: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .winter-diary-gallery,
+  .winter-diary-gallery img,
+  .winter-diary-lightbox { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) { #antonelli-film-card .work-film-frame, #antonelli-film-card .work-film-cover { transition: none; animation: none; } }
+
+:is(#video, #work) .card-hitbox.media-right .pcard:has(:is(.work-film-demo, .work-project-demo)) { grid-template-columns: 1fr 1.45fr; }
+.remotion-actions { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-top: 18px; }
+.remotion-actions .go { margin-top: 0; }
+#signal-card .remotion-actions { gap: 8px 14px; }
+.remotion-source { color: var(--t3); font-size: 13px; }
+.remotion-source:hover { color: var(--ink); }
+.winter-diary-transition { position: fixed; z-index: 1000; width: 100vw; height: 100dvh; border: 0; background: #fff; transform-origin: top left; }
+.winter-diary-reveal { inset: 0; clip-path: inset(0 100% 0 0); }
+@media (max-width: 760px) {
+  :is(#video, #work) .card-hitbox.media-right .pcard:has(:is(.work-film-demo, .work-project-demo)) { grid-template-columns: 1fr; }
+  .winter-diary-gallery img { width: clamp(58px, 18%, 92px); }
+  .winter-diary-lightbox-image { max-width: 82vw; max-height: 82vh; }
+}

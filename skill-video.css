@@ -1,0 +1,12 @@
+.video-demo .demo-topline { color: #60685a; font-size: 10px; min-height: 44px; }
+.video-controls { display: flex; margin-right: -10px; }
+.video-controls button { width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: #60685a; cursor: pointer; font-size: 17px; }
+.video-controls button:hover { color: var(--ink); }
+.video-controls button:disabled { opacity: .4; cursor: default; }
+.stage.video-demo { height: 326px; }
+.video-demo .blue-scene { top: 44px; bottom: 32px; display: flex; justify-content: center; }
+.skill-film { display: block; width: auto; max-width: 100%; height: 100%; aspect-ratio: 9 / 16; object-fit: contain; }
+.video-demo .demo-timeline { left: 8%; right: 8%; bottom: -8px; min-height: 44px; font-size: 11px; color: #60685a; }
+.video-full { display: inline-flex; align-items: center; min-height: 44px; }
+.video-full:hover { text-decoration: underline; text-underline-offset: 3px; }
+.video-demo[data-failed="true"] .video-label { font-size: 11px; }

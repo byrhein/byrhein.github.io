@@ -1,0 +1,66 @@
+.gallery-switch {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 36px; padding: 0 13px; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 22px; font: 12px/1.2 Manrope,"PingFang SC",sans-serif; white-space: nowrap;
+}
+.gallery-switch:hover { background: var(--leaf-green); color: #25351e; }
+.gallery-switch i {
+  width: 16px; height: 9px; border: 1.25px solid currentColor; border-radius: 50%; transform: rotate(-22deg);
+}
+.orbit-page .gallery-switch i { width: 14px; height: 11px; border-radius: 2px; transform: none; border-top: 3px solid currentColor; }
+.orbit-page { min-height: 100svh; background: var(--paper); color: var(--ink); font-family: Manrope,Arial,"PingFang SC",sans-serif; }
+.orbit-header, .orbit-caption { width: min(100%,1600px); margin: auto; padding-inline: clamp(20px,6vw,96px); }
+.orbit-header { height: clamp(66px,9vh,94px); display: flex; align-items: center; justify-content: space-between; }
+.orbit-header nav, .orbit-signature { display: flex; align-items: center; gap: 22px; font-size: 13px; }
+.orbit-signature { gap: 10px; font-weight: 600; letter-spacing: -.03em; }
+.orbit-signature img { width: 21px; height: 24px; }
+.orbit-main { display: grid; grid-template-rows: minmax(230px,1fr) auto; min-height: calc(100svh - clamp(66px,9vh,94px)); }
+.orbit-stage {
+  overflow: hidden; isolation: isolate; position: relative; width: 100%; min-width: 0;
+  user-select: none; -webkit-user-select: none; touch-action: pinch-zoom; cursor: grab;
+}
+.orbit-stage:active { cursor: grabbing; }
+.orbit-stage:focus-visible { outline-offset: -6px; }
+.orbit-motto {
+  position: absolute; top: 50%; left: 50%; z-index: 51; margin: 0; width: max-content;
+  transform: translate(-50%,-53%); pointer-events: none; user-select: none;
+  font: 700 clamp(56px,min(9.2vw,12vh),158px)/.84 Arial,"PingFang SC",sans-serif;
+  letter-spacing: -.079em; text-align: center;
+}
+.orbit-motto span { display: block; }
+.orbit-cover {
+  position: absolute; top: 50%; left: 50%; width: clamp(150px,20vw,318px); aspect-ratio: 16 / 10;
+  background: var(--paper); color: var(--ink); border: 0; padding: 0; overflow: hidden;
+  border-radius: 2px; cursor: inherit; box-shadow: 0 7px 16px -10px #141a1566; will-change: transform;
+}
+.orbit-cover img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.orbit-cover[data-card="antonelli-film-card"] img { object-position: 50% 26%; }
+.orbit-cover[data-card="lily-film-card"] img { object-position: 50% 28%; }
+.orbit-cover[data-card="semantic-card"] img, .orbit-cover[data-card="blue-card"] img { object-fit: contain; background: #f7f6f2; }
+.orbit-caption {
+  font-family: inherit; color: var(--ink); border: 0;
+  display: grid; grid-template-columns: minmax(100px, .55fr) minmax(0, 2fr) minmax(120px,.65fr);
+  gap: 22px; padding-block: 17px clamp(22px,4.5vh,54px); align-items: start; position: relative;
+}
+.orbit-caption::before { content: ''; position: absolute; inset: 0 clamp(20px,6vw,96px) auto; border-top: 1px solid var(--line); }
+.orbit-meta { display: flex; gap: 12px; align-items: baseline; padding-top: 5px; font-size: 14px; }
+#orbit-count { font: 11px/1.5 ui-monospace,monospace; color: var(--t2); white-space: nowrap; }
+.orbit-detail h2 { margin: 0; font: 600 clamp(22px,2.5vw,37px)/1.15 Manrope,"PingFang SC",sans-serif; letter-spacing: -.035em; }
+.orbit-detail h2 span { background: linear-gradient(var(--card-title-highlight),var(--card-title-highlight)) no-repeat 0 92% / 100% 23%; }
+.orbit-detail small { margin-left: .55em; vertical-align: middle; font: 16px/1 Arial,sans-serif; }
+.orbit-detail p { font-size: 13px; line-height: 1.65; margin: 7px 0 0; color: var(--t2); min-height: 3.3em; }
+.orbit-hint { text-align: right; margin: 6px 0 0; font-size: 12px; color: var(--t2); }
+.touch-hint { display: none; }
+@media (pointer: coarse) { .mouse-hint { display: none; } .touch-hint { display: inline; } }
+@media (max-width: 680px) {
+  .orbit-caption { grid-template-columns: 1fr auto; gap: 12px; }
+  .orbit-detail { grid-column: 1/-1; grid-row: 2; }
+  .orbit-hint { grid-column: 2; grid-row: 1; }
+  .orbit-cover { width: 32vw; min-width: 105px; }
+  .orbit-motto { font-size: clamp(48px,11.5vw,74px); }
+  .gallery-switch { padding-inline: 10px; }
+}
+@media (max-height: 500px) and (min-width: 681px) {
+  .orbit-cover { width: min(17vw,160px); }
+  .orbit-motto { font-size: 48px; }
+}

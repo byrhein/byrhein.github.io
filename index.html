@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-CN" data-view="cards">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js"></script>
+  <meta name="description" content="Rhein 的个人创作：影像、交互网站与 AI Skills。Keep pushing.">
+  <title>Rhein — Keep pushing.</title>
+  <link rel="icon" href="assets/rhein-snake-symbol.svg?v=impeccable-hero-1118" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=porsche-full-1202">
+  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="hero.css?v=folder-flow">
+  <link rel="stylesheet" href="scroll-text.css">
+  <link rel="stylesheet" href="site-navigation.css?v=sbd-forge">
+  <link rel="stylesheet" href="skill-video.css">
+  <link rel="stylesheet" href="work-film.css?v=sbd-forge">
+  <link rel="stylesheet" href="film-viewer.css?v=back-on-me">
+  <link rel="stylesheet" href="outro.css?v=outro-grace-1118">
+  <link rel="stylesheet" href="cursor-follow.css">
+  <link rel="stylesheet" href="contact-decode.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="site-opening.css?v=folder-flow">
+  <link rel="stylesheet" href="carousel.css?v=back-on-me-23s">
+  <link rel="stylesheet" href="forge-preview.css?v=sbd-forge">
+  <script>
+    if (new URLSearchParams(location.search).get('demo') === 'work-gallery') {
+      location.replace('gallery.html' + location.hash);
+    } else {
+      const replay = new URLSearchParams(location.search).get('intro') === 'replay';
+      let seen = false;
+      try { seen = sessionStorage.getItem('rhein-opening-seen') === '1'; } catch {}
+      const atHome = !location.hash || location.hash === '#top';
+      const returning = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+      if (atHome && !returning && (replay || !seen) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.dataset.opening = 'pending';
+        for (const href of ['assets/opening/studio.webp', 'assets/opening/grain.webp', 'assets/opening/portrait.webp']) {
+          const preload = document.createElement('link');
+          Object.assign(preload, { rel: 'preload', as: 'image', href });
+          document.head.append(preload);
+        }
+        setTimeout(() => { if (document.documentElement.dataset.opening === 'pending') delete document.documentElement.dataset.opening; }, 8000);
+      }
+    }
+  </script>
+  <link rel="preload" href="assets/rhein-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="mobile-preview.css">
+  <script type="module" src="motion.js?v=mobile-preview"></script>
+  <script type="module" src="hero.js"></script>
+  <script type="module" src="site-opening.js?v=folder-flow"></script>
+  <script type="module" src="scroll-text.js"></script>
+  <script type="module" src="site-navigation.js?v=sbd-forge"></script>
+  <script type="module" src="sprout-decode.js?v=sprout-decode-1118"></script>
+  <script type="module" src="outro.js?v=outro-grace-1118"></script>
+  <script type="module" src="cursor-follow.js"></script>
+  <script type="module" src="contact-decode.js"></script>
+  <script type="module" src="work-film.js?v=mobile-preview"></script>
+  <script type="module" src="forge-preview.js?v=mobile-preview"></script>
+  <script type="module" src="showroom-preview.js?v=mobile-preview"></script>
+  <script type="module" src="film-viewer.js?v=back-on-me"></script>
+  <script type="module" src="winter-diary-transition.js?v=winter-card-transition-1202o"></script>
+  <script type="module" src="winter-diary-gallery.js?v=mobile-preview"></script>
+</head>
+<body>
+  <div class="site-opening" lang="en" role="region" aria-label="From Camus to Sisyphus">
+    <canvas id="desk" role="img" aria-label="One must imagine Sisyphus happy. Albert Camus, The Myth of Sisyphus."></canvas>
+    <div class="paper-grain"></div>
+    <button class="opening-skip" type="button">Skip <span aria-hidden="true">↗</span></button>
+    <button class="opening-explore" type="button" inert>
+      <svg viewBox="0 0 26 44" aria-hidden="true">
+        <path pathLength="1" d="M6 3C18 9 11 26 15 39 M5 29Q11 34 15 40Q17 35 22 28"/>
+      </svg>
+      Scroll to explore
+    </button>
+    <button type="button" class="paper-climb" inert aria-label="Help Sisyphus push the boulder up the hill">
+      <svg viewBox="0 0 268 126" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(10 114) rotate(-15)">
+          <path d="M3 2Q74 -2 152 0L223 0Q240 0 250 10" stroke-width="1.35"/>
+          <path d="M35 5L83 3M88 4L159 3M116 7L143 6M177 4L214 3L227 4" opacity=".54"/>
+          <path class="stone-trail" d="M108 0H218" stroke="#bd5b35" stroke-width="2" pathLength="1"/>
+          <g class="paper-figure"></g>
+        </g>
+        <path class="climb-hint" d="M140 37Q164 19 196 22M186 16L197 22L187 30" stroke-width="1.6"/>
+        <g class="summit" stroke="#b3532d" stroke-width="1.8">
+          <path d="M230 25L233 14M237 30L246 23M241 38L253 37"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+  <div class="pen-layer">
+    <canvas id="pen-ink" width="352" height="352" hidden aria-hidden="true"></canvas>
+    <canvas id="pen" width="768" height="96" aria-hidden="true"></canvas>
+    <button id="pen-action" type="button" aria-label="点一下钢笔，画一株新芽" disabled></button>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div><div class="bg-fade" aria-hidden="true"></div>
+  <div class="reading-progress" aria-hidden="true"><i></i><span>00</span></div>
+  <div id="top">
+    <div class="site-header-shell">
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Rhein — 返回首页"><img class="rhein-symbol" src="assets/rhein-snake-symbol.svg?v=impeccable-hero-1118" width="377" height="423" alt="Rhein"></a>
+      <nav class="site-nav" aria-label="主导航"><a href="#video">Video</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
+      <div class="social-links" role="group" aria-label="联系方式与显示设置">
+        <a class="social-link github-link" href="https://github.com/Lee-study154" target="_blank" rel="noopener noreferrer" aria-label="Rhein 的 GitHub（新窗口）" title="GitHub">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a class="social-link x-link" href="https://x.com/yuhanli791397" target="_blank" rel="noopener noreferrer" aria-label="Rhein 的 X（新窗口）" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.94 6.06-6.94Zm-1.29 19.5h2.04L6.49 3.24H4.3L17.61 20.65Z"/></svg></a>
+        <a class="social-link email-link" href="mailto:leechenchen718@gmail.com" aria-label="发送邮件给 Rhein：leechenchen718@gmail.com" title="leechenchen718@gmail.com">
+          <svg viewBox="1.65 3.65 20.7 16.7" width="17.36" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="夜览模式" aria-pressed="false" title="开启夜览" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="theme-moon" d="M20.3 14.1A8.7 8.7 0 0 1 9.9 3.7a8.7 8.7 0 1 0 10.4 10.4Z"/>
+            <g class="theme-sun"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></g>
+          </svg>
+        </button>
+      </div>
+      <div class="theme-cord" hidden>
+        <svg viewBox="0 0 64 90" width="64" height="90" aria-hidden="true">
+          <defs><linearGradient id="cord-pearl" x2="0%" y2="100%"><stop stop-color="#fff"/><stop offset="1" stop-color="#e7e7ec"/></linearGradient></defs>
+          <path class="cord-rope" d="M32 0V42"/>
+          <circle class="cord-bead" cx="32" cy="42" r="6.5" fill="url(#cord-pearl)"/>
+        </svg>
+        <button class="cord-grip" type="button" aria-label="拉绳切换夜览模式" aria-pressed="false"></button>
+      </div>
+    </header>
+    </div>
+    <div class="col">
+    <main>
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="hero-message">
+            <p class="hero-greeting">Hi! I’m</p>
+            <h1 class="hero-name" id="hero-title">Rhein Lee</h1>
+            <p class="hero-description">A creator exploring <span class="hero-focus">AI coding</span><br>and <span class="hero-focus">visual storytelling.</span></p>
+
+          </div>
+        </div>
+        <div class="sisyphus-stage">
+          <button class="journey-interaction" type="button" aria-label="Hold to help Sisyphus push. You can also hold Space or Enter." aria-pressed="false"></button>
+            <svg class="journey" viewBox="0 0 1000 440" role="group" aria-labelledby="journey-title journey-desc" aria-describedby="sprout-hint">
+              <title id="journey-title">永远在半山腰，永远在向前</title>
+              <desc id="journey-desc">浅灰远山缓缓后移，画笔持续绘出前方起伏的坡。西西弗斯迈步推石，落脚与滚石溅起墨点，身后的路上偶尔长出小芽。</desc>
+              <defs></defs>
+              <g class="slope-frame" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+               <g class="journey-world">
+                <g class="terrain" fill="none" visibility="hidden"></g>
+                <g class="drawing-pen" visibility="hidden" fill="var(--paper)" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+                  <path d="M0 0 16-40 24-37 7-2Z"/>
+                  <path d="M0 0 7-2 3-9Z" fill="currentColor" stroke="none"/>
+                  <path d="m3-9 15-30m-2-1 2-5q1-2 4-1l3 1q2 1 1 3l-2 5M18-43l7 2" fill="none"/>
+                </g>
+               <g class="traveller" visibility="hidden">
+                <path class="climb-ground" fill="none" stroke-width="1.5" aria-hidden="true"/>
+                <g class="walker" fill="var(--paper)" stroke-width="1.2">
+                  <path class="walker-leg leg-back"/>
+                  <path class="walker-leg leg-front" stroke-width="1.5"/>
+                  <path class="walker-hip" stroke-width="1.3"/>
+                  <g class="ink-torso" stroke-width="2.2">
+                    <path d="M165 555C162 577 164 608 154 636Q174 626 193 638Q184 622 190 609L207 600Q189 578 182 553Q173 538 165 555Z" fill="var(--paper)"/>
+                    <path d="M163 573Q166 608 158 623M187 617L188 628" fill="none" stroke-width="1.15"/>
+                  </g>
+                  <path class="walker-arm arm-back" stroke-width=".9"/>
+                  <path class="walker-arm arm-front" stroke-width="1.2"/>
+                  <g class="ink-head" stroke="none">
+                    <path d="M211 529Q230 505 240 525Q251 553 230 570Q209 581 210 553L218 545Z" fill="var(--paper)"/>
+                    <path fill="var(--journey-trace, #10110f)" fill-rule="evenodd" stroke="none" d="M 219.108 521.254 C 213.527 524.613, 213.215 524.973, 210.414 531.292 C 208.493 535.623, 208.756 536.008, 216.500 540.221 L 220.500 542.397 217.594 542.949 L 214.688 543.500 217.310 544.901 C 220.131 546.408, 223 545.180, 223 542.466 C 223 541.213, 219.097 537.573, 215.476 535.449 C 210.280 532.402, 221.255 521, 229.383 521 C 234.905 521, 240.024 530.027, 239.984 539.693 C 239.916 556.288, 227.752 571.296, 217.545 567.379 C 214.898 566.363, 212.961 561.391, 212.723 555 C 212.491 548.756, 212.357 548.487, 210.168 549.875 C 207.560 551.528, 210.581 565.370, 214.279 568.715 C 219.334 573.287, 225.671 571.981, 233.603 564.732 C 240.642 558.298, 243.195 551.743, 243.233 540 C 243.295 520.504, 233.281 512.723, 219.108 521.254 M 237.123 563.754 L 232.746 569.500 236.788 565.630 C 239.895 562.655, 242.883 557.974, 241.656 558.004 C 241.570 558.006, 239.530 560.593, 237.123 563.754"/>
+                    <g transform="translate(145 485) rotate(-40) scale(2.4)" aria-hidden="true">
+                      <g class="push-feedback" fill="currentColor">
+                        <path d="M-1.6 -6 Q-3 -14 -2.8 -21 Q-2.6 -24 .3 -23.5 Q3 -23 2.7 -20 L1.1 -6 Q.5 -4 -1.6 -6Z"/>
+                        <circle r="2"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <g class="rolling-rock" stroke="none">
+                  <g transform="scale(.5) translate(-330 -335)">
+                    <path d="M165 330C192 255 257 185 313 140Q344 126 373 140Q433 169 449 246Q498 306 488 337Q489 426 442 474Q410 512 376 528Q341 538 300 519Q243 526 194 464Q157 413 165 330Z" fill="var(--paper)"/>
+                    <path fill="var(--journey-trace, #10110f)" fill-rule="evenodd" stroke="none" d="M 314.398 137.583 C 306.608 140.749, 302.164 144.023, 290.054 155.517 C 284.249 161.027, 275 169.403, 269.500 174.130 C 255.962 185.767, 222.085 220.416, 212.869 232.052 C 191.770 258.692, 171.481 294.520, 164.460 317.537 C 160.208 331.478, 161.921 336.666, 167.114 325.571 C 168.805 321.957, 170.303 319, 170.442 319 C 170.582 319, 169.852 322.938, 168.821 327.750 C 166.479 338.677, 164.845 359.088, 165.563 368.427 C 166.619 382.157, 170.191 401.405, 172.618 406.446 C 173.928 409.167, 175 412.031, 175 412.810 C 175 415.528, 188.853 442.558, 194.156 450.188 C 200.611 459.474, 214.150 474.387, 222.232 481.114 C 225.481 483.818, 234.039 492.335, 241.249 500.041 C 254.279 513.966, 257.128 516.046, 260.657 514.212 C 263.723 512.619, 276.416 514.173, 276.801 516.189 C 277.257 518.581, 273.504 521.978, 270.250 522.118 L 267.500 522.237 270.500 523 C 279.770 525.359, 283.908 523.557, 283.968 517.133 C 283.997 514.130, 284.243 513.834, 286.250 514.388 C 287.488 514.730, 293 515.693, 298.500 516.528 C 310.685 518.377, 318.088 520.215, 323.907 522.836 L 328.314 524.820 323.907 525.803 L 319.500 526.786 326 526.907 C 329.575 526.973, 333.523 527.301, 334.773 527.636 C 336.906 528.208, 336.937 528.329, 335.273 529.591 C 333.078 531.257, 331.640 531.391, 332.598 529.842 C 333.129 528.982, 331.414 528.860, 325.929 529.370 C 312.683 530.601, 316.550 531.687, 333.643 531.538 C 349.888 531.395, 351.654 532.128, 338.469 533.540 C 334.714 533.942, 332.275 534.635, 332.624 535.200 C 333.459 536.552, 343.537 535.331, 355.047 532.484 C 360.299 531.185, 366.824 529.855, 369.547 529.529 C 376.764 528.663, 382.506 525.474, 387.287 519.677 C 394.676 510.716, 415.510 491.177, 416.559 492.225 C 416.808 492.475, 414.729 497.520, 411.938 503.437 C 409.146 509.355, 407.020 514.353, 407.212 514.545 C 408.345 515.679, 414.537 508.883, 416.710 504.121 C 421.290 494.082, 426.071 487.728, 439.001 474.500 C 451.128 462.093, 459.920 451.528, 470.758 436.339 C 475.092 430.266, 479.010 420.984, 482.723 408 C 482.958 407.175, 481.531 409.425, 479.552 413 C 477.572 416.575, 475.072 420.625, 473.997 422 C 472.133 424.384, 472.139 424.245, 474.137 419 C 480.540 402.192, 484.609 383.929, 485.525 367.891 C 485.882 361.626, 486.892 352.675, 487.767 348 C 490.394 333.978, 489.902 317.271, 486.561 307.071 C 481.151 290.556, 471.064 270.988, 459.461 254.500 C 451.688 243.454, 449.792 238.677, 446.963 223 C 445.564 215.251, 442.658 203.926, 439.798 195.078 C 437.918 189.262, 436.307 187.106, 422.707 172.212 C 408.909 157.100, 406.621 155.059, 394.484 147.025 C 377.056 135.490, 375.424 135.111, 343.734 135.230 C 321.466 135.314, 319.616 135.462, 314.398 137.583 M 318.723 143.368 C 311.678 146.332, 305.827 150.877, 291.500 164.515 C 279.058 176.359, 279.262 176.688, 295.500 170.980 C 306.145 167.238, 312.355 166.047, 325 165.324 C 335.986 164.695, 356.692 166.133, 370.500 168.483 C 374.900 169.232, 380.525 170.122, 383 170.461 L 387.500 171.077 382.268 166.476 C 373.797 159.029, 358.996 148.473, 352 144.889 C 346.049 141.842, 344.613 141.534, 335 141.249 C 325.714 140.974, 323.832 141.219, 318.723 143.368 M 318 169.563 C 312.225 170.319, 304.350 171.857, 300.500 172.981 C 296.650 174.105, 290.800 175.745, 287.500 176.626 C 281.410 178.251, 276.510 180.368, 275.657 181.743 C 275.398 182.159, 281 182.352, 288.104 182.170 C 301.939 181.817, 312.384 183.529, 327.248 188.584 C 334.925 191.195, 335.486 191.092, 344.634 185.379 C 349.260 182.490, 356.069 179.334, 366 175.476 C 367.925 174.728, 371.300 173.780, 373.500 173.369 L 377.500 172.622 372.500 171.915 C 349.356 168.640, 331.079 167.851, 318 169.563 M 379.813 173.683 C 380.534 173.972, 381.397 173.936, 381.729 173.604 C 382.061 173.272, 381.471 173.036, 380.417 173.079 C 379.252 173.127, 379.015 173.364, 379.813 173.683 M 372.163 176.188 C 369.939 176.566, 364.979 178.253, 361.142 179.938 C 357.305 181.622, 353.790 183.008, 353.332 183.017 C 352.875 183.026, 349.168 185.037, 345.096 187.486 L 337.693 191.939 342.096 193.833 C 344.518 194.875, 350.325 197.552, 355 199.782 C 359.675 202.013, 365.525 204.362, 368 205.003 C 370.475 205.644, 374.617 206.850, 377.205 207.684 C 381.471 209.059, 382.805 209.040, 391.479 207.478 C 398.328 206.245, 404.435 205.876, 412.963 206.180 C 422.074 206.505, 424.716 206.321, 424.189 205.399 C 421.800 201.219, 397.726 179.055, 392.608 176.324 C 390.295 175.090, 379.058 175.015, 372.163 176.188 M 274.627 190.034 C 267.101 191.219, 266.712 191.594, 263.053 201.177 C 258.156 214.001, 258.141 214.188, 262.146 212.839 C 263.990 212.218, 265.950 211.385, 266.500 210.988 C 271.088 207.678, 300.073 200.746, 314.189 199.583 C 320.680 199.048, 327.234 196.252, 324.921 195.005 C 317.412 190.954, 287.533 188.001, 274.627 190.034 M 242.308 211.316 C 225.278 228.654, 207.155 249.488, 208.197 250.530 C 208.413 250.746, 211.045 248.411, 214.045 245.339 C 221.318 237.893, 233.510 228.451, 244.346 221.871 L 253.191 216.500 255.997 208.500 C 257.540 204.100, 259.548 198.764, 260.460 196.642 C 261.371 194.520, 261.935 192.601, 261.712 192.379 C 261.489 192.156, 252.757 200.677, 242.308 211.316 M 326.559 197.506 C 324.742 198.905, 324.877 199, 328.684 199 C 330.920 199, 334.269 199.229, 336.125 199.509 L 339.500 200.018 336.390 198.563 C 331.322 196.193, 328.640 195.904, 326.559 197.506 M 310.493 205.334 C 291.230 213.003, 269.536 228.830, 256.008 245.086 C 250.051 252.244, 250.160 251.454, 249.717 290.786 L 249.387 320.073 254.050 310.286 C 268.762 279.415, 295.848 250.491, 327 232.386 C 336.947 226.605, 355.653 217.676, 363.167 215.122 L 368.424 213.335 361.962 209.725 C 353.539 205.019, 348.987 204.092, 331.235 203.464 C 317.378 202.974, 316.142 203.086, 310.493 205.334 M 299 205.178 C 282.012 208.817, 274.597 211.050, 261.302 216.532 L 257.104 218.262 255.066 227.381 C 253.945 232.397, 252.765 238.525, 252.444 241 L 251.861 245.500 257.052 239.735 C 267.310 228.342, 286.868 213.755, 300.401 207.404 C 307.581 204.034, 307.197 203.422, 299 205.178 M 391.239 209.197 C 388.346 209.724, 386.235 210.571, 386.548 211.078 C 386.862 211.585, 387.592 212, 388.171 212 C 390.064 212, 407.149 220.946, 414.408 225.738 C 420.899 230.024, 431.229 238.086, 434.787 241.644 C 437.326 244.183, 437.267 242.325, 434.598 235.654 C 432.126 229.474, 430.749 224.117, 429.467 215.694 C 428.384 208.570, 426.935 207.984, 410.750 208.119 C 402.913 208.184, 394.133 208.669, 391.239 209.197 M 385.500 220.190 C 390.450 224.317, 396.545 229.900, 399.043 232.597 C 410.507 244.968, 438 282.277, 438 285.462 C 438 285.862, 434.063 280.784, 429.250 274.178 C 412.883 251.711, 403.168 240.254, 393.233 231.704 C 383.532 223.356, 371.981 215, 370.141 215 C 364.762 215, 332.514 230.477, 319 239.544 C 290.462 258.692, 263.381 290.909, 252.069 319.167 C 248.419 328.284, 247.920 340.102, 250.591 354.140 C 253.387 368.832, 251.115 376.659, 242.204 383.040 C 233.521 389.258, 228.262 388.149, 218.653 378.075 C 211.997 371.097, 211.277 368.277, 212.859 355.401 C 213.487 350.295, 214.011 343.503, 214.024 340.308 C 214.037 337.114, 214.882 330.900, 215.902 326.500 C 225.905 283.358, 224.891 286.094, 238.585 265.269 L 248.296 250.500 249.146 241 C 249.614 235.775, 250.498 229.338, 251.111 226.696 C 251.724 224.054, 252.062 221.743, 251.863 221.560 C 251.367 221.107, 238.787 228.869, 234.601 232.210 C 232.734 233.701, 229.191 237.976, 226.728 241.710 C 197.515 286.006, 194.084 341.436, 217.457 391.500 C 220.672 398.385, 229.200 413.132, 231.514 415.806 C 232.011 416.380, 242.476 412.751, 250.290 409.296 C 254.574 407.402, 261.900 404.909, 266.571 403.756 C 274.605 401.772, 275.250 401.749, 278.538 403.317 C 283.074 405.480, 285.535 409.694, 287.034 417.864 C 288.458 425.619, 295.353 453.252, 297.673 460.500 C 301.264 471.717, 301.831 472.296, 312.675 475.818 C 335.505 483.233, 359.543 485.630, 381 482.631 C 394.185 480.788, 393.635 481.186, 401.926 467.500 C 413.419 448.530, 425.209 419.128, 422.988 414.977 C 422.307 413.706, 422.554 412.556, 423.873 410.857 C 425.971 408.154, 428.582 392.904, 429.583 377.500 C 430.184 368.261, 430.113 367.652, 428.649 369.500 C 427.777 370.600, 427.049 371.786, 427.032 372.135 C 426.886 375.046, 392.148 433, 390.549 433 C 390.308 433, 393.053 428.163, 396.651 422.250 C 404.877 408.729, 413.652 393.330, 423.004 376 L 430.289 362.500 429.664 348 C 428.639 324.188, 422.795 295.559, 415.545 278.829 C 409.453 264.770, 396.820 246.484, 382.731 231.331 C 379.166 227.497, 377.821 225.593, 379.587 226.882 C 386.341 231.811, 403.207 253.056, 411.476 267.049 C 422.072 284.980, 429.745 313.463, 431.886 342.808 C 432.379 349.578, 432.984 355.317, 433.230 355.563 C 433.475 355.808, 435.647 351.845, 438.056 346.755 C 442.372 337.637, 442.444 337.308, 442.968 324.500 C 443.492 311.700, 444.862 311.700, 445.052 324.500 C 445.118 328.939, 445.244 329.220, 446.173 327 C 449.624 318.757, 454.173 303.717, 456.570 292.630 C 459.295 280.023, 459.309 279.792, 457.491 276.669 C 451.172 265.813, 433.380 245.847, 422 236.840 C 409.771 227.161, 387.680 214.860, 379.764 213.321 C 376.873 212.759, 377.528 213.543, 385.500 220.190 M 437.462 221.828 C 438.601 227.012, 446.296 244, 447.506 244 C 447.762 244, 447.118 241.836, 446.075 239.191 C 445.033 236.546, 443.870 232.318, 443.492 229.794 C 442.755 224.879, 439.729 219, 437.935 219 C 437.255 219, 437.076 220.069, 437.462 221.828 M 220.406 243.792 C 217.708 246.427, 215.419 249.015, 215.320 249.542 C 215.221 250.069, 212.820 254.325, 209.985 259 C 197.828 279.042, 191.361 296.471, 188.305 317.430 C 184.533 343.301, 191.067 381.884, 202.572 401.678 C 205.202 406.204, 205.573 407.472, 203.978 406.486 C 202.586 405.626, 197.270 394.956, 194.295 387.052 C 188.204 370.869, 184.127 343.214, 185.369 326.500 C 187.024 304.239, 196.319 276.920, 208.453 258.657 C 213.456 251.127, 214.228 249.190, 210.702 253.010 C 202.789 261.584, 187.005 285.339, 188.337 286.670 C 188.669 287.002, 188.142 288.450, 187.165 289.887 C 173.361 310.202, 171.764 357.561, 183.614 395.201 C 187.297 406.896, 188.367 408.640, 192.733 410.052 C 194.805 410.723, 201.450 413.181, 207.500 415.516 C 217.317 419.303, 219.063 419.685, 223.736 419.061 C 226.615 418.677, 229.220 418.114, 229.524 417.810 C 229.828 417.505, 228.168 414.386, 225.836 410.878 C 199.956 371.952, 192.901 319.921, 207.564 276.104 C 211.442 264.513, 217.203 252.184, 222.492 244.152 C 224.358 241.318, 225.756 239, 225.599 239 C 225.441 239, 223.104 241.156, 220.406 243.792 M 448.970 246.944 C 449.543 248.014, 450.505 249.194, 451.109 249.567 C 451.713 249.941, 451.434 249.066, 450.489 247.623 C 448.487 244.568, 447.451 244.105, 448.970 246.944 M 238.415 270.045 C 228.483 285.351, 226.860 289.188, 223.605 305.040 C 222.189 311.937, 220.337 319.812, 219.489 322.540 C 217.682 328.355, 215.444 363.438, 216.678 366.626 C 217.751 369.400, 230.727 380, 233.049 380 C 234.037 380, 236.756 378.538, 239.092 376.750 C 245.427 371.902, 246.847 366.903, 246.835 349.500 L 246.826 335.500 244.360 344 C 243.004 348.675, 241.068 356.550, 240.057 361.500 C 239.047 366.450, 238.174 369.375, 238.118 368 C 237.995 364.998, 241.960 346.152, 245.469 333.053 C 247.927 323.877, 247.997 322.743, 247.882 293.553 C 247.817 277.024, 247.478 262.170, 247.130 260.545 C 246.527 257.734, 246.101 258.198, 238.415 270.045 M 461.569 266 C 463.030 269.025, 465.779 274.082, 467.678 277.238 C 473.944 287.653, 481.998 311.962, 482.001 320.471 C 482.003 324.445, 484.587 337.931, 485.516 338.812 C 485.914 339.191, 486.035 334.550, 485.785 328.500 C 485.398 319.158, 484.766 315.842, 481.594 306.500 C 477.524 294.516, 464.552 267.009, 461.079 263 C 459.147 260.770, 459.200 261.095, 461.569 266 M 431.546 266.741 C 430.049 270.641, 437.064 273.280, 441.858 270.622 L 444.215 269.314 441.473 267.157 C 438.086 264.493, 432.498 264.259, 431.546 266.741 M 447.807 278.750 C 444.545 282.548, 444.639 286.201, 448.045 288.024 C 450.538 289.359, 452.804 288.280, 454.534 284.935 C 457.525 279.151, 451.903 273.981, 447.807 278.750 M 460.693 284 C 460.428 284.825, 458.757 291.800, 456.978 299.500 C 455.199 307.200, 451.845 318.450, 449.524 324.500 C 446.778 331.656, 445.075 337.946, 444.649 342.500 C 442.885 361.351, 440.902 374.009, 437.056 390.985 C 435.375 398.402, 434 404.774, 434 405.145 C 434 405.516, 436.363 405.190, 439.250 404.421 C 442.137 403.653, 445.472 403.018, 446.660 403.012 C 450.372 402.991, 456.769 398.035, 458.425 393.895 C 461.757 385.569, 468.050 359.494, 470.106 345.500 C 471.580 335.470, 471.350 313.858, 469.671 304.454 C 468.178 296.099, 461.610 281.136, 460.693 284 M 472.487 311.500 C 475.079 335.521, 472.771 356.057, 464.347 383.909 C 461.607 392.968, 461.165 395.496, 462.198 396.180 C 464.078 397.425, 470.189 396.121, 471.633 394.167 C 473.520 391.614, 475.371 394.034, 474.514 397.935 C 473.702 401.632, 470.999 403.604, 465.500 404.513 C 459.035 405.582, 458 406.041, 458 407.840 C 458 408.777, 456.719 411.109, 455.154 413.022 C 453.588 414.935, 449.691 421.675, 446.494 428 C 439.754 441.331, 433.072 451.944, 423.671 464.250 C 419.994 469.063, 417.291 473, 417.663 473 C 419.352 473, 432 466.600, 432 465.745 C 432 465.218, 435.059 461.572, 438.797 457.643 C 442.536 453.715, 446.805 448.607, 448.283 446.293 C 449.762 443.979, 451.939 441.568, 453.121 440.935 C 455.130 439.860, 455.226 439.964, 454.582 442.529 C 454.203 444.038, 452.691 446.899, 451.222 448.887 C 448.762 452.215, 448.736 452.342, 450.897 450.500 C 454.443 447.477, 460.666 437.893, 465.725 427.661 C 477.901 403.039, 483.807 371.506, 481.007 346.062 C 479.569 332.995, 476.555 318.429, 474.010 312.248 L 472.056 307.500 472.487 311.500 M 172.996 324.750 C 172.994 325.163, 172.327 329.550, 171.514 334.500 C 168.789 351.084, 169.881 377.796, 173.890 392.613 C 174.936 396.477, 183.331 407.003, 184.463 405.870 C 184.732 405.601, 184.046 402.995, 182.938 400.079 C 176.859 384.081, 172.470 354.842, 173.206 335.250 C 173.439 329.063, 173.487 324, 173.314 324 C 173.141 324, 172.998 324.337, 172.996 324.750 M 437.240 352.632 C 433.097 361.257, 432.953 361.898, 431.980 376 C 431.023 389.875, 429.647 401.574, 428.376 406.637 C 427.621 409.647, 428.346 409.647, 430.318 406.638 C 433.630 401.583, 442.854 352.651, 441.800 345.730 C 441.608 344.470, 439.970 346.949, 437.240 352.632 M 158.015 376.750 C 158.036 381.878, 159.621 384.357, 160.540 380.698 C 161.327 377.559, 160.404 373, 158.981 373 C 158.441 373, 158.007 374.688, 158.015 376.750 M 264.500 409.921 C 261.750 410.900, 256.350 413.176, 252.500 414.978 C 248.650 416.780, 243.700 418.809, 241.500 419.486 C 239.300 420.164, 237.366 421.396, 237.203 422.225 C 236.716 424.690, 258.584 445.973, 269.500 453.658 C 279.389 460.621, 295 469.719, 295 468.520 C 295 468.180, 294.360 466.663, 293.578 465.151 C 291.209 460.569, 288.177 449.927, 287.040 442.200 C 286.450 438.184, 285.112 431.659, 284.068 427.700 C 283.023 423.740, 281.894 418.858, 281.558 416.851 C 280.125 408.290, 274.966 406.194, 264.500 409.921 M 441.704 416.630 C 441.358 416.976, 439.182 417.420, 436.869 417.616 C 430.033 418.195, 429.508 418.652, 426.045 427.041 C 424.224 431.451, 421.175 437.634, 419.270 440.780 C 417.364 443.926, 413.768 450.550, 411.278 455.500 C 408.787 460.450, 404.870 467.425, 402.573 471 C 400.275 474.575, 398.068 478.042, 397.666 478.705 C 396.908 479.958, 404.221 478.153, 410.592 475.515 C 413.784 474.193, 423.489 462.086, 432.288 448.451 C 436.653 441.687, 448.974 418.303, 448.992 416.750 C 449.002 415.844, 442.595 415.738, 441.704 416.630 M 425.702 419 C 423.684 424.701, 422.063 430.397, 422.372 430.706 C 423.069 431.402, 427.195 420.084, 426.715 418.794 C 426.350 417.814, 426.104 417.864, 425.702 419 M 227.692 424.772 C 223.466 425.853, 222.032 426.641, 222.425 427.666 C 222.722 428.440, 223.651 431.430, 224.488 434.310 C 226.234 440.317, 236.980 453.237, 245.500 459.575 C 248.250 461.620, 252.372 465, 254.660 467.085 C 261.762 473.556, 279.277 486.206, 284 488.276 C 308.662 499.080, 312.488 501.196, 318.035 507.105 C 322.863 512.247, 324.044 513, 327.285 513 C 329.328 513, 331 512.663, 330.999 512.250 C 330.998 511.837, 327.804 508.800, 323.901 505.500 C 319.998 502.200, 315.042 497.980, 312.888 496.121 C 310.735 494.263, 306.077 487.963, 302.538 482.121 C 296.407 472, 295.822 471.366, 290.102 468.650 C 273.348 460.693, 253.248 445.187, 240.703 430.541 C 237.385 426.668, 234.408 423.452, 234.086 423.393 C 233.764 423.334, 230.887 423.954, 227.692 424.772 M 199.472 428.045 C 198.292 429.955, 209.491 447.555, 223.979 466.562 C 232.189 477.331, 233.358 479, 232.694 479 C 232.460 479, 229.552 475.715, 226.231 471.700 C 220.825 465.165, 219.824 464.400, 216.680 464.400 C 213.636 464.400, 213.322 464.615, 214.333 466.007 C 222.855 477.747, 237.498 489.207, 255.967 498.591 C 264.818 503.088, 265.894 503.379, 277.887 504.514 C 284.824 505.170, 292.269 506.459, 294.430 507.378 C 296.592 508.297, 301.317 509.670, 304.930 510.430 C 308.544 511.190, 312.849 512.156, 314.497 512.577 L 317.495 513.341 314.497 509.735 C 311.655 506.316, 305.074 502.627, 284.910 493.148 C 274.530 488.269, 240.735 462.220, 236.519 455.849 C 227.091 441.602, 202.500 423.147, 199.472 428.045 M 420.801 473.837 C 416.566 475.852, 411.618 478.850, 409.804 480.500 C 406.780 483.252, 406.708 483.272, 408.928 480.750 C 410.259 479.238, 411.158 478.017, 410.924 478.039 C 410.691 478.060, 407.013 479.102, 402.751 480.355 L 395.003 482.632 387.879 491.566 C 383.962 496.480, 379.450 501.802, 377.854 503.392 C 376.258 504.983, 375.112 506.445, 375.307 506.641 C 376.450 507.783, 400.345 496.492, 409.703 490.388 C 415.850 486.378, 425.460 477.332, 428.441 472.750 C 430.691 469.292, 430.209 469.360, 420.801 473.837 M 307.090 480.884 C 312.544 490.833, 316.986 495.988, 325 501.666 C 329.125 504.588, 333.400 507.629, 334.500 508.422 C 335.600 509.215, 338.750 510.737, 341.500 511.804 C 346.480 513.737, 346.542 513.736, 357 511.622 C 364.878 510.030, 368.426 508.792, 371.208 506.663 C 374.879 503.855, 391.554 484.221, 390.859 483.526 C 390.661 483.327, 388.249 483.655, 385.499 484.255 C 382.750 484.854, 371.725 485.350, 361 485.358 C 343.255 485.371, 340.443 485.126, 329.760 482.638 C 319.155 480.168, 310.861 477.710, 305.590 475.473 C 304.008 474.802, 304.265 475.732, 307.090 480.884"/>
+                  </g>
+                </g>
+               </g>
+               </g>
+              </g>
+            </svg>
+        </div>
+        <div class="hero-bottom">
+          <p class="sprout-hint" id="sprout-hint">Tap a sprout to explore.</p>
+          <a class="opening-replay" href="?intro=replay" aria-label="重播开场"><span aria-hidden="true">↺</span> Replay</a>
+        </div>
+      </section>
+      <section class="work-section" id="video" aria-labelledby="video-title">
+        <span class="section-number" aria-hidden="true">01</span>
+        <div class="section-heading"><h2 id="video-title">Video</h2><span class="section-note">影像 / 动画短片</span><span class="rail-counter" aria-live="polite" aria-atomic="true"><b>01</b><span>/</span>06</span></div>
+        <div class="plist">
+          <div class="card-hitbox roll-band">
+            <article class="pcard" id="back-on-me-card" aria-labelledby="back-on-me-title"
+              data-hevc-film="https://fapaakaziukti8yp.public.blob.vercel-storage.com/back-on-me/Back-on-Me-4K60-10bit.mp4"
+              data-hd-film="assets/back-on-me/hd.mp4">
+              <div class="stage work-film-demo" role="group" aria-label="Back on me：23 秒静音预览" data-state="cover" data-cover-dissolve>
+                <div class="work-film-frame">
+                  <video class="work-film" muted loop playsinline preload="none" poster="assets/back-on-me/cover.jpg" width="1920" height="1080" aria-label="Back on me 年度动画总结，23 秒精剪">
+                    <source src="assets/back-on-me/preview.mp4?v=23s-76e94b7b" type="video/mp4">
+                  </video>
+                  <img class="work-film-cover" src="assets/back-on-me/cover.jpg" width="2400" height="1350" alt="黑白胶片上写着粉色的 back on me，鼠标指针飞向一本 How to Ask">
+                  <a class="work-film-open" href="https://fapaakaziukti8yp.public.blob.vercel-storage.com/back-on-me/Back-on-Me-4K60.mp4" target="_blank" rel="noopener noreferrer" aria-label="全屏观看 Back on me 年度动画总结完整影片"></a>
+                  <div class="work-film-controls" hidden>
+                    <button class="work-film-toggle" type="button" aria-label="播放作品预览" aria-pressed="false">▷</button>
+                  </div>
+                </div>
+              </div>
+              <div class="pinfo">
+                <a class="pinfo-main" href="https://fapaakaziukti8yp.public.blob.vercel-storage.com/back-on-me/Back-on-Me-4K60.mp4" target="_blank" rel="noopener noreferrer">
+                  <div class="ptitle"><h3 id="back-on-me-title"><span class="work-title-ink">Back on me <span lang="zh-CN">年度动画总结</span></span></h3></div>
+                  <p class="film-intro">2026 年度代码总结视频《Back on me》的灵感来自 xQc 的一句<strong>「Swarm」</strong>和土豆姐的<strong>「许愿式」Prompt</strong>。</p>
+                  <p>全片以代码驱动剪辑与动效，结合 <strong>Python、OpenCV、Three.js、GLSL 和 FFmpeg</strong>，尝试了鼠标蜂群、三维运镜、屏幕微距、胶片模拟、动态排版与程序化音效等表现形式，记录这一年技术更迭下的创作体验与个人感受。</p>
+                </a>
+                <div class="remotion-actions">
+                  <a class="go work-film-detail" href="https://fapaakaziukti8yp.public.blob.vercel-storage.com/back-on-me/Back-on-Me-4K60.mp4" target="_blank" rel="noopener noreferrer">观看完整影片 <span class="arr">→</span></a>
+                  <a class="remotion-source" href="https://github.com/Lee-study154/back-on-me" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="card-hitbox roll-band media-right">
+            <article class="pcard" id="violet-index-card" aria-labelledby="violet-index-title">
+              <div class="stage work-film-demo" role="group" aria-label="VIOLET INDEX：动漫 PV 静音预览" data-state="cover">
+                <div class="work-film-frame">
+                  <video class="work-film" muted loop playsinline preload="none" poster="assets/violet-index-cover.jpg" width="960" height="540" aria-label="VIOLET INDEX：八秒动漫预览">
+                    <source src="assets/violet-index-preview.mp4" type="video/mp4">
+                  </video>
+                  <img class="work-film-cover" src="assets/violet-index-cover.jpg" width="1280" height="720" alt="动漫中的时钟虹膜眼睛特写">
+                  <a class="work-film-open" href="assets/violet-index-watch.mp4" target="_blank" rel="noopener noreferrer" aria-label="全屏观看 VIOLET INDEX 完整影片"></a>
+                  <div class="work-film-controls" hidden>
+                    <button class="work-film-toggle" type="button" aria-label="播放作品预览" aria-pressed="false">▷</button>
+                  </div>
+                </div>
+              </div>
+              <div class="pinfo"><a class="pinfo-main" href="assets/violet-index-watch.mp4" target="_blank" rel="noopener noreferrer">
+                <div class="ptitle"><h3 id="violet-index-title"><span class="work-title-ink">VIOLET INDEX</span></h3></div>
+                <p>动漫 PV。<strong>时钟之眼</strong>与<strong>封存档案</strong>，围绕时间、记忆展开的悬疑设定。</p>
+                <span class="go">观看完整影片 <span class="arr">→</span></span>
+              </a></div>
+            </article>
+          </div>
+          <div class="card-hitbox roll-band">
+            <article class="pcard" id="remotion-film-card" aria-labelledby="remotion-film-title">
+              <div class="stage work-film-demo" role="group" aria-label="Remotion 代码动画：静音预览" data-state="cover">
+                <div class="work-film-frame">
+                  <video class="work-film" muted loop playsinline preload="none" poster="assets/remotion-film-cover.jpg" width="960" height="540" aria-label="Remotion 代码动画预览">
+                    <source src="assets/remotion-film-preview-27-end.mp4" type="video/mp4">
+                  </video>
+                  <img class="work-film-cover" src="assets/remotion-film-cover.jpg" width="1600" height="900" alt="电影摄影机蓝图与代码封面">
+                  <a class="work-film-open" href="assets/remotion-film-watch.mp4" target="_blank" rel="noopener noreferrer" aria-label="全屏观看 Remotion 代码动画完整影片"></a>
+                  <div class="work-film-controls" hidden><button class="work-film-toggle" type="button" aria-label="播放作品预览" aria-pressed="false">▷</button></div>
+                </div>
+              </div>
+              <div class="pinfo"><a class="pinfo-main" href="assets/remotion-film-watch.mp4" target="_blank" rel="noopener noreferrer">
+                <div class="ptitle"><h3 id="remotion-film-title"><span class="work-title-ink">Remotion <span lang="zh-CN">代码动画</span></span></h3></div>
+                <p>代码动画。与 Claude Opus 5.5 协作，用 <strong>Remotion</strong> 将画面与音乐<strong>逐帧渲染</strong>成片。</p>
+              </a><div class="remotion-actions"><a class="go work-film-detail" href="assets/remotion-film-watch.mp4" target="_blank" rel="noopener noreferrer">观看完整影片 <span class="arr">→</span></a><a class="remotion-source" href="https://github.com/Lee-study154/rendered-not-recorded" target="_blank" rel="noopener noreferrer">查看项目源码 ↗</a></div></div>
+            </article>
+          </div>
+          <div class="card-hitbox roll-band media-right">
+            <article class="pcard" id="rea-film-card" aria-labelledby="rea-film-title">
+              <div class="stage work-film-demo" role="group" aria-label="REA product film：静音预览" data-state="cover">
+                <div class="work-film-frame">
+                  <video class="work-film" muted loop playsinline preload="none" poster="assets/rea-film-cover.png" width="960" height="540" aria-label="REA product film 预览">
+                    <source src="assets/rea-film-preview.mp4" type="video/mp4">
+                  </video>
+                  <img class="work-film-cover" src="assets/rea-film-cover.png" width="1920" height="1080" alt="REA 产品宣传片封面：让界面开始讲故事，蓝白界面与 Notion 案例页面">
+                  <a class="work-film-open" href="assets/rea-film-watch.mp4" target="_blank" rel="noopener noreferrer" aria-label="全屏观看 REA product film 完整影片"></a>
+                  <div class="work-film-controls" hidden><button class="work-film-toggle" type="button" aria-label="播放作品预览" aria-pressed="false">▷</button></div>
+                </div>
+              </div>
+              <div class="pinfo"><a class="pinfo-main" href="assets/rea-film-watch.mp4" target="_blank" rel="noopener noreferrer">
+                <div class="ptitle"><h3 id="rea-film-title" lang="en"><span class="work-title-ink">REA - product film</span></h3></div>
+                <p>产品宣传片。GPT-6 Astra 配合动效模板与<strong>配音 Skill</strong>，以 HTML/CSS/JS 和 <strong>OneTake</strong> 逐帧渲染，合成旁白与音乐。</p>
+              </a><div class="remotion-actions"><a class="go work-film-detail" href="assets/rea-film-watch.mp4" target="_blank" rel="noopener noreferrer">观看完整影片 <span class="arr">→</span></a><a class="remotion-source" href="https://github.com/Lee-study154/rea-motion-film" target="_blank" rel="noopener noreferrer">查看项目源码 ↗</a></div></div>
+            </article>
+          </div>
+          <div class="card-hitbox roll-band">
+            <article class="pcard" id="antonelli-film-card" aria-labelledby="antonelli-film-title">
+              <div class="stage work-film-demo" role="group" aria-label="Kimi Antonelli：短片静音预览" data-state="cover">
+                <div class="work-film-frame">
+                  <video class="work-film" muted loop playsinline preload="none" poster="assets/antonelli-cover.jpg" width="960" height="540" aria-label="Kimi Antonelli 短片预览">
+                    <source src="assets/antonelli-preview.mp4" type="video/mp4">
+                  </video>
+                  <img class="work-film-cover" src="assets/antonelli-cover.jpg" width="1082" height="1454" alt="Kimi Antonelli 身穿梅赛德斯车队赛车服的肖像">
+                  <a class="work-film-open" href="assets/antonelli-watch.mp4" target="_blank" rel="noopener noreferrer" aria-label="全屏观看 Kimi Antonelli 完整影片"></a>
+                  <div class="work-film-controls" hidden><button class="work-film-toggle" type="button" aria-label="播放作品预览" aria-pressed="false">▷</button></div>
+                </div>
+              </div>
+              <div class="pinfo"><a class="pinfo-main" href="assets/antonelli-watch.mp4" target="_blank" rel="noopener noreferrer">
+                <div class="ptitle"><h3 id="antonelli-film-title"><span class="work-title-ink">Kimi Antonelli</span></h3></div>
+                <p>AIGC 短片。聚焦梅赛德斯车手<strong>安东内利</strong>在 2026 年中国大奖赛的 <strong>F1 首胜</strong>。</p>
+                <span class="go">观看完整影片 <span class="arr">→</span></span>
+              </a></div>
+            </article>
+          </div>
+          <div class="card-hitbox roll-band media-right">
+            <article class="pcard" id="lily-film-card" aria-labelledby="lily-film-title">
+              <div class="stage work-film-demo work-film-portrait" role="group" aria-label="Lily 短片静音预览" data-state="cover">
+                <div class="work-film-frame">
+                  <video class="work-film" data-start="1.3" muted playsinline preload="none" poster="assets/lily-cover.jpg" width="540" height="960" aria-label="Lily 变装短片预览">
+                    <source src="assets/lily-preview.mp4" type="video/mp4">
+                  </video>
+                  <img class="work-film-cover" src="assets/lily-cover.jpg" width="1080" height="1920" alt="虚拟数字人 Lily 的面部特写">
+                  <a class="work-film-open" href="assets/lily-watch.mp4" target="_blank" rel="noopener noreferrer" aria-label="全屏观看 Lily 完整影片"></a>
+                  <div class="work-film-controls" hidden><button class="work-film-toggle" type="button" aria-label="播放作品预览" aria-pressed="false">▷</button></div>
+                </div>
+              </div>
+              <div class="pinfo"><a class="pinfo-main" href="assets/lily-watch.mp4" target="_blank" rel="noopener noreferrer">
+                <div class="ptitle"><h3 id="lily-film-title" lang="en"><span class="work-title-ink">Lily — Virtual Human</span></h3></div>
+                <p>AIGC 变装短片。用 <strong>Higgsfield Soul 2.0</strong> 细调面部细节、表情与妆容，以深度视频参考编排<strong>变装分镜</strong>。</p>
+                <span class="go">观看完整影片 <span class="arr">→</span></span>
+              </a></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="work-section" id="work" aria-labelledby="work-title">
+        <span class="section-number" aria-hidden="true">02</span>
+        <div class="section-heading"><h2 id="work-title">Work</h2><span class="section-note">网站 / 交互体验</span><span class="rail-counter" aria-live="polite" aria-atomic="true"><b>01</b><span>/</span>05</span></div>
+        <div class="plist">
+          <div class="card-hitbox roll-band">
+            <article class="pcard" id="sbd-forge-card" aria-labelledby="sbd-forge-title">
+              <div class="stage work-project-demo forge-preview-demo" data-forge-preview data-state="cover">
+                <div class="work-film-frame">
+                  <img class="work-film-cover" loading="lazy" src="assets/sbd-forge-cover.jpg" width="2160" height="1215" alt="SBD FORGE 冬季系列，橙黑赛服的双角色与金属飘带">
+                  <div class="forge-layers" aria-hidden="true">
+                    <canvas class="forge-scene"></canvas>
+                    <img class="forge-type" src="assets/sbd-forge-type.svg" alt="" loading="lazy">
+                    <canvas class="forge-chalk"></canvas>
+                    <div class="forge-sheen"></div>
+                  </div>
+                  <a class="work-film-open" href="https://lee-study154.github.io/sbd-2024-forge-spatial/kv-preview/" target="_blank" rel="noopener noreferrer" aria-label="打开 SBD-Forge-Spatial 原尺寸动态预览"></a>
+                  <div class="forge-drag-surface" aria-hidden="true"></div>
+                  <button type="button" class="forge-drag-toggle" aria-pressed="false">拖动体验</button>
+                  <div class="work-film-controls" hidden>
+                    <button type="button" class="work-film-toggle" aria-label="播放作品预览" aria-pressed="false">▷</button>
+                  </div>
+                </div>
+              </div>
+              <div class="pinfo">
+                <a class="pinfo-main" data-project-link href="https://lee-study154.github.io/sbd-2024-forge-spatial/" target="_blank" rel="noopener noreferrer">
+                  <div class="ptitle"><h3 id="sbd-forge-title" lang="en"><span class="work-title-ink">SBD-Forge-Spatial</span></h3></div>
+                  <p class="forge-art">以工业高奢 3D 动漫美学重构品牌战役，视觉管线先用 <strong>Midjourney V9（Niji 8.2）</strong> 探索超广角张力、工业巨物构图与画风定调，再交由 <strong>Seedream 5.5</strong> 多图参考转绘，精准锁死 SBD 杠杆卡扣、赛服结构与双角色一致性并超分，结合 <strong>Nano Banana + Apple Vision</strong> 拆出 Z-Pass 深度与前景层。</p>
+                  <p class="forge-build">前端以零构建 <strong>Three.js + GLSL</strong> 落地 12 层 POM 视差主 KV、曲面网格入黑蚀变、14 块 3D 玻璃卡链与零遮挡光学遥测台。</p>
+                </a>
+                <div class="remotion-actions">
+                  <a class="go" href="https://lee-study154.github.io/sbd-2024-forge-spatial/" target="_blank" rel="noopener noreferrer">浏览完整项目 <span class="arr">→</span></a>
+                  <a class="remotion-source" href="https://github.com/Lee-study154/sbd-2024-forge-spatial" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="card-hitbox roll-band media-right">
+            <article class="pcard" id="winter-diary-card" aria-labelledby="winter-diary-title">
+              <div class="stage work-project-demo">
+                <div class="rail-art" aria-hidden="true">
+                  <img class="poster" loading="lazy" alt="" src="assets/winter-diary-cover.png">
+                </div>
+                <iframe tabindex="-1" class="winter-diary-prototype" src="assets/winter-diary-prototype/index.html?v=winter-preview-1202h#look-5" title="静态展示 INS 风韩女冬日穿搭手机原型" loading="lazy"></iframe>
+                <div class="winter-diary-gallery" id="winter-diary-photos">
+                  <img loading="lazy" src="assets/winter-diary-gallery/winter-01.png" alt="冬日穿搭图片 1" tabindex="0" role="button">
+                  <img loading="lazy" src="assets/winter-diary-gallery/winter-02.png" alt="冬日穿搭图片 2" tabindex="0" role="button">
+                  <img loading="lazy" src="assets/winter-diary-gallery/winter-03.png" alt="冬日穿搭图片 3" tabindex="0" role="button">
+                  <img loading="lazy" src="assets/winter-diary-gallery/winter-04.png" alt="冬日穿搭图片 4" tabindex="0" role="button">
+                  <img loading="lazy" src="assets/winter-diary-gallery/winter-05.png" alt="冬日穿搭图片 5" tabindex="0" role="button">
+                </div>
+                <div class="winter-diary-lightbox" hidden>
+                  <button class="winter-diary-lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+                  <img class="winter-diary-lightbox-image" alt="">
+                </div>
+                <button class="winter-diary-toggle" type="button" aria-expanded="false" aria-controls="winter-diary-photos">预览照片</button>
+                <button class="winter-diary-open" type="button" aria-label="展开手机原型并浏览完整 Winter Diary 网站">↗</button>
+              </div>
+              <div class="pinfo">
+                <a class="pinfo-main winter-diary-link" href="https://lee-study154.github.io/duoduo-winter-diary/duoduo-experience/?version=a">
+                  <div class="ptitle"><h3 id="winter-diary-title"><span class="work-title-ink">INS <span lang="zh-CN">风韩女冬日穿搭</span></span></h3></div>
+                  <span class="rail-lead">从一组冬日穿搭，翻进一本可以滑动的影像日记。</span>
+                  <p><strong>Soul 2.0 + Soul ID</strong> 定型人物；Moodboard 出图，Seedream 5.0 完成 <strong>Moncler 换装</strong>与 INS 排版。</p>
+                  <span class="go">浏览完整项目 <span class="arr">→</span></span>
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="card-hitbox roll-band">
+            <article class="pcard" id="lingge-card" aria-labelledby="lingge-title">
+              <div class="stage work-film-demo" role="group" aria-label="华贸中心与 Lingge!：游戏概念 PV 静音预览" data-state="cover">
+                <div class="work-film-frame">
+                  <video class="work-film" muted loop playsinline preload="none" poster="assets/lingge-cover.jpg" width="1008" height="576" aria-label="Travel of Linggers 游戏概念 PV 预览">
+                    <source src="assets/lingge-preview.mp4" type="video/mp4">
+                  </video>
+                  <img class="work-film-cover" src="assets/lingge-cover.jpg" width="2848" height="1600" alt="华贸 Linggers 六位赛博角色合集">
+                  <a class="work-film-open" data-project-link href="https://lee-study154.github.io/linggers-portfolio/" target="_blank" rel="noopener noreferrer" aria-label="浏览华贸中心与 Lingge! 完整项目"></a>
+                  <div class="work-film-controls" hidden><button class="work-film-toggle" type="button" aria-label="播放作品预览" aria-pressed="false">▷</button></div>
+                </div>
+              </div>
+              <div class="pinfo">
+                <a class="pinfo-main" data-project-link href="https://lee-study154.github.io/linggers-portfolio/" target="_blank" rel="noopener noreferrer">
+                  <div class="ptitle"><h3 id="lingge-title"><span class="work-title-ink"><span lang="zh-CN">华贸中心</span>&amp;Lingge！</span></h3></div>
+                  <span class="rail-lead">在苏州华贸中心，遇见六位赛博角色。</span>
+                  <p>AIGC IP 二创。将 <strong>Lingge! 吉祥物</strong>重塑为赛博角色，以苏州华贸中心的真实商圈与业态为蓝本构建赛博城市，通过角色设定与<strong>游戏概念 PV</strong> 呈现。</p>
+                </a>
+                <div class="remotion-actions">
+                  <a class="go" href="https://lee-study154.github.io/linggers-portfolio/" target="_blank" rel="noopener noreferrer">浏览完整项目 <span class="arr">→</span></a>
+                  <a class="remotion-source work-film-detail" href="assets/lingge-watch.mp4" target="_blank" rel="noopener noreferrer">观看 PV</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="card-hitbox roll-band media-right">
+            <article class="pcard" id="porsche-showroom-card" aria-labelledby="porsche-showroom-title">
+              <div class="stage work-film-demo" data-showroom-preview role="group" aria-label="Porsche GT3 R 完整展厅自动巡游" data-state="cover">
+                <div class="work-film-frame">
+                  <video class="showroom-orbit-film" muted playsinline preload="none" width="1440" height="810" src="assets/porsche-showroom-orbit.mp4?v=camera-entry" aria-hidden="true"></video>
+                  <img class="work-film-cover" src="assets/porsche-gt3-front.jpg?v=showroom-full" width="1440" height="810" alt="黑色展厅中的金黑 Porsche GT3 R，前侧车头与倒影，背后是 PORSCHE 字样">
+                  <a class="work-film-open" data-project-link href="assets/porsche-showroom/index.html" aria-label="打开 Porsche GRT3 R—UX 完整展厅"></a>
+                  <div class="work-film-controls" hidden><button class="work-film-toggle" type="button" aria-label="播放作品预览" aria-pressed="false">▷</button></div>
+                </div>
+              </div>
+              <div class="pinfo">
+                <a class="pinfo-main" data-project-link href="assets/porsche-showroom/index.html">
+                  <div class="ptitle"><h3 id="porsche-showroom-title" lang="en"><span class="work-title-ink">Porsche GRT3 R—UX</span></h3></div>
+                  <span class="rail-lead">从静态看车到隧道竞速。</span>
+                  <p>用 <strong>Codex</strong> 配合 Blender 和 Hyper3D MCP，将定制赛车涂装贴合到 CC BY 4.0 授权的车体上。在 <strong>Three.js 展厅</strong>里，拖动查看车身细节，长按加速穿越隧道。</p>
+                </a>
+                <div class="remotion-actions">
+                  <a class="go work-film-detail" data-project-link href="assets/porsche-showroom/index.html">进入互动展厅 <span class="arr">→</span></a>
+                  <a class="remotion-source" href="https://github.com/Lee-study154/porsche-gt3-showroom" target="_blank" rel="noopener noreferrer">查看项目源码 ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="card-hitbox roll-band">
+            <article class="pcard" id="signal-card" aria-labelledby="signal-title">
+              <div class="stage work-film-demo" data-cover-dissolve data-state="cover" role="group" aria-label="Signal 产品宣传片静音预览">
+                <div class="work-film-frame">
+                  <video class="work-film" muted loop playsinline preload="none" poster="assets/signal-cover.jpg" width="960" height="540" aria-label="Signal 内容监测看板宣传片预览"><source src="assets/signal-preview.mp4" type="video/mp4"></video>
+                  <img class="work-film-cover" loading="lazy" src="assets/signal-cover.jpg" width="1920" height="1080" alt="Signal 宣传封面，双设备展示内容看板">
+                  <a class="work-film-open" href="https://lee-study154.github.io/signal-content-board/assets/readme/signal-promo-4k60.mp4" target="_blank" rel="noopener noreferrer" aria-label="观看 Signal 完整宣传片"></a>
+                  <div class="work-film-controls" hidden><button class="work-film-toggle" type="button" aria-label="播放作品预览" aria-pressed="false">▷</button></div>
+                </div>
+              </div>
+              <div class="pinfo">
+                <a class="pinfo-main" data-project-link href="https://signal-rhein.vercel.app/" target="_blank" rel="noopener noreferrer">
+                  <div class="ptitle"><h3 id="signal-title"><span class="work-title-ink">Signal—<span lang="zh-CN">内容监测看板</span></span></h3></div>
+                  <span class="rail-lead">追踪内容提及，把值得关注的变化整理成 Brief。</span>
+                  <p>Vibe coding 的内容监测看板，基于 <strong>Vercel + GitHub Actions</strong> 无服务器架构与云端 <strong>Agent（Meta Muse）</strong>，路由直抓与托管数据 API（TikHub），通过 <strong>Skill 流水线</strong>落地 <strong>Taste Rubric</strong> 与 <strong>HITL</strong> 校准，打通结构化 Brief、实体抽取（Mentions）及 30 天 GC / 15 天回看的内容生命周期闭环。</p>
+                </a>
+                <div class="remotion-actions">
+                  <a class="go" href="https://signal-rhein.vercel.app/" target="_blank" rel="noopener noreferrer">打开在线看板 <span class="arr">→</span></a>
+                  <a class="remotion-source work-film-detail" href="https://lee-study154.github.io/signal-content-board/assets/readme/signal-promo-4k60.mp4" target="_blank" rel="noopener noreferrer">观看宣传片</a>
+                  <a class="remotion-source" href="https://github.com/Lee-study154/signal-content-board" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="works-shell" id="skills" aria-labelledby="skills-title">
+        <span class="section-number" aria-hidden="true">03</span>
+        <div class="section-heading"><h2 id="skills-title">Skills</h2><span class="section-note">创作工具 / 持续探索</span><span class="rail-counter" aria-live="polite" aria-atomic="true"><b>01</b><span>/</span>02</span></div>
+        <div class="plist">
+          <div class="card-hitbox roll-band">
+            <article class="pcard" id="semantic-card" aria-labelledby="semantic-title">
+              <span class="pnum" aria-hidden="true">01</span>
+              <div class="stage collage-demo" data-demo="collage" data-step="0" role="group" aria-label="手绘拼贴流程演示：从作品中的照片片段出发，定位锚点，展开完整拼贴。">
+                <div class="rail-art" aria-hidden="true">
+                  <img class="wing" loading="lazy" alt="" src="assets/collage-station-archive.png">
+                  <img class="poster" loading="lazy" alt="" src="assets/collage-utility-pole.png">
+                  <img class="wing" loading="lazy" alt="" src="assets/collage-koda-sea.png">
+                </div>
+                <div class="demo-topline"><span class="demo-step">01 / 照片片段</span><button class="replay" type="button" aria-label="重播手绘拼贴演示">↻</button></div>
+                <div class="collage-scene" aria-hidden="true">
+                  <img class="art-back back-left" loading="lazy" src="assets/collage-station-archive.png" alt="" width="1024" height="1536">
+                  <img class="art-back back-right" loading="lazy" src="assets/collage-koda-sea.png" alt="" width="1152" height="1536">
+                  <div class="collage-art"><img loading="lazy" src="assets/collage-utility-pole.png" alt="" width="1024" height="1536"></div>
+                  <svg class="anchor-lines" viewBox="0 0 340 232" fill="none"><path class="draw-line" d="M127 132 C102 126 86 117 71 94 L28 94 M182 171 C209 177 228 184 253 184 L309 184"/><circle cx="127" cy="132" r="4"/><circle cx="182" cy="171" r="4"/></svg>
+                  <span class="anchor-label anchor-one">结构锚点</span><span class="anchor-label anchor-two">向纸面延展</span>
+                  <span class="result-stamp">一张照片，无限延展 ↗</span>
+                </div>
+                <div class="demo-timeline"><span>照片</span><i><b></b></i><span>线稿</span><i><b></b></i><span>拼贴</span></div>
+              </div>
+              <div class="pinfo"><a class="pinfo-main" href="https://github.com/Lee-study154/semantic-sketch-collage" target="_blank" rel="noopener noreferrer">
+                <div class="ptitle"><span class="pbrand collage-brand" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <defs><linearGradient id="collage-tile" x1="4" y1="0" x2="35" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#41453f"/><stop offset="1" stop-color="#20241f"/></linearGradient><linearGradient id="collage-paper" x1="14" y1="9" x2="26" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#fffef5"/><stop offset="1" stop-color="#e9e6d9"/></linearGradient></defs>
+                    <rect width="40" height="40" rx="11" fill="url(#collage-tile)"/>
+                    <rect x=".5" y=".5" width="39" height="39" rx="10.5" stroke="#fff" stroke-opacity=".13"/>
+                    <path d="m8 12 19-5 5 23-19 4Z" fill="#b7c2a5" fill-opacity=".75"/>
+                    <path d="m13 8 18 3-1 6 1 2-2 3 1 2-2 8-18-3Z" fill="url(#collage-paper)"/>
+                    <path d="m16 12 11 2-2 12-11-2Z" fill="#879681"/>
+                    <path d="m14 22 5-5 3 5 4-2-1 6-11-2Z" fill="#506451"/>
+                    <circle cx="24" cy="16" r="1.5" fill="#f0d58d"/>
+                    <path d="M7 28c5-7 10-8 15-5s7 3 12-3" stroke="var(--leaf-green)" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span><div class="skill-title-copy"><h3 id="semantic-title" lang="en">Semantic Collage</h3><span class="skill-title-zh">语义手绘拼贴</span></div></div>
+                <p>让线稿从真实照片里生长出来。保留主体，让结构跨越边界，把日常片段变成<strong>手绘海报</strong>与<strong>编辑拼贴</strong>。</p>
+                <span class="go">探索这个 Skill <span class="arr">→</span></span>
+              </a></div>
+            </article>
+          </div>
+          <div class="card-hitbox roll-band media-right">
+            <article class="pcard" id="blue-card" aria-labelledby="blue-title">
+              <span class="pnum" aria-hidden="true">02</span>
+              <div class="stage blue-demo video-demo" role="group" aria-label="克莱因蓝插画作品：The Attention Economy，9:16 竖屏静音片段预览。">
+                <div class="rail-art" aria-hidden="true">
+                  <img class="wing" loading="lazy" alt="" src="assets/blue-left.jpg">
+                  <img class="poster" loading="lazy" alt="" src="assets/attention-economy-cover.jpg">
+                  <img class="wing" loading="lazy" alt="" src="assets/blue-right.jpg">
+                </div>
+                <div class="demo-topline"><span class="video-label">THE ATTENTION ECONOMY</span><div class="video-controls">
+                  <button class="video-toggle" type="button" aria-label="暂停插画视频" aria-pressed="false">Ⅱ</button>
+                  <button class="video-replay" type="button" aria-label="重播插画视频">↻</button>
+                </div></div>
+                <div class="blue-scene">
+                  <video class="skill-film" muted loop playsinline preload="none" poster="assets/attention-economy-cover.jpg" width="540" height="960" aria-label="The Attention Economy：原片第25秒至结尾的竖屏插画预览">
+                    <source src="assets/attention-economy-portrait-25-end.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <div class="demo-timeline"><span>插画影像</span><i><b></b></i><a class="video-full" href="https://github.com/Lee-study154/blue-editorial-illustrations/releases/tag/showcase-attention-economy-v1" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看完整有声影片（新窗口）">完整影片 ↗</a></div>
+              </div>
+              <div class="pinfo"><a class="pinfo-main" href="https://github.com/Lee-study154/blue-editorial-illustrations" target="_blank" rel="noopener noreferrer">
+                <div class="ptitle"><span class="pbrand blue-brand" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <defs><linearGradient id="editorial-tile" x1="5" y1="0" x2="35" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#174fd3"/><stop offset=".55" stop-color="#002fa7"/><stop offset="1" stop-color="#001c71"/></linearGradient></defs>
+                    <rect width="40" height="40" rx="11" fill="url(#editorial-tile)"/>
+                    <rect x=".5" y=".5" width="39" height="39" rx="10.5" stroke="#fff" stroke-opacity=".18"/>
+                    <g transform="rotate(-35 20 20)">
+                      <path d="M15 9h10l3 11-8 12-8-12Z" fill="#fffdf4"/>
+                      <path d="m15 9 10 0 1 4H14Z" fill="#d9e4ff"/>
+                      <path d="M20 22v10" stroke="#002fa7" stroke-width="1.5"/>
+                      <circle cx="20" cy="20" r="2" fill="#002fa7"/>
+                    </g>
+                    <path d="M9 30c3 2 6 2 8 1" stroke="#a2bbff" stroke-width="1.2" stroke-linecap="round"/>
+                  </svg>
+                </span><div class="skill-title-copy"><h3 id="blue-title" lang="en">Klein Blue Illustration</h3><span class="skill-title-zh">克莱因蓝插画</span></div></div>
+                <p>把抽象观点，画成看得懂的动作。让眼镜 IP 走进文稿，用<strong>黑白墨线</strong>与一抹<strong>克莱因蓝</strong>，讲清每一个关键判断。</p>
+                <span class="go">探索这个 Skill <span class="arr">→</span></span>
+              </a></div>
+            </article>
+          </div>
+        </div>
+        <a class="all-link" href="https://github.com/Lee-study154" target="_blank" rel="noopener noreferrer">更多探索 → github.com/Lee-study154</a>
+      </section>
+      <section class="outro" id="about" aria-labelledby="about-title">
+        <div class="outro-topline">
+          <div class="outro-invitation">
+            <div class="outro-contact-heading">
+              <h3><span data-contact-decode>Find me</span><svg class="outro-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M7 19h12V7"/></svg></h3>
+              <span class="section-number" aria-hidden="true">04</span>
+            </div>
+            <div class="outro-addresses">
+              <a class="outro-email outro-address" href="mailto:leechenchen718@gmail.com"><span data-contact-decode>leechenchen718@gmail.com</span></a>
+              <a class="outro-github outro-address" href="https://github.com/Lee-study154" target="_blank" rel="noopener noreferrer"><span data-contact-decode>github.com/Lee-study154</span></a>
+            </div>
+            <div class="outro-socials" role="group" aria-label="联系 Rhein">
+              <a class="outro-social outro-social-github" href="https://github.com/Lee-study154" target="_blank" rel="noopener noreferrer" aria-label="Rhein 的 GitHub（新窗口）" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+              <a class="outro-social outro-social-x" href="https://x.com/yuhanli791397" target="_blank" rel="noopener noreferrer" aria-label="Rhein 的 X（新窗口）" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.94 6.06-6.94Zm-1.29 19.5h2.04L6.49 3.24H4.3L17.61 20.65Z"/></svg></a>
+              <a class="outro-social outro-social-email" href="mailto:leechenchen718@gmail.com" aria-label="发送邮件给 Rhein：leechenchen718@gmail.com" title="Email"><svg viewBox="1.65 3.65 20.7 16.7" width="17.36" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <h2 class="outro-title" id="about-title">Keep pushing</h2>
+        <p class="outro-thought" id="about-thought"><span>液态的星球是没有岸的，</span><span>山顶虽远，但脚下总有新草。</span></p>
+        <div class="outro-dock">
+        <button class="outro-portal" id="outro-portal" type="button" aria-label="查看中文寄语" aria-describedby="about-thought" aria-expanded="false" hidden>
+          <span class="outro-english" aria-hidden="true"><span class="outro-wordmark"><span class="outro-source">Keep pushing</span><span class="outro-code"></span></span></span>
+          <span class="outro-reveal" aria-hidden="true"><span class="outro-chinese"><span>液态的星球是没有岸的，</span><span>山顶虽远，但脚下总有新草。</span></span></span>
+        </button>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-meta"><span class="footer-copyright">© 2026 Rhein</span><span class="footer-note">Made with curiosity.</span></div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#video" aria-label="Video"><span class="footer-roll-label" aria-hidden="true"><span class="footer-roll-char" style="--letter-index:0" data-letter="V">V</span><span class="footer-roll-char" style="--letter-index:1" data-letter="i">i</span><span class="footer-roll-char" style="--letter-index:2" data-letter="d">d</span><span class="footer-roll-char" style="--letter-index:3" data-letter="e">e</span><span class="footer-roll-char" style="--letter-index:4" data-letter="o">o</span></span></a>
+        <a href="#work" aria-label="Work"><span class="footer-roll-label" aria-hidden="true"><span class="footer-roll-char" style="--letter-index:0" data-letter="W">W</span><span class="footer-roll-char" style="--letter-index:1" data-letter="o">o</span><span class="footer-roll-char" style="--letter-index:2" data-letter="r">r</span><span class="footer-roll-char" style="--letter-index:3" data-letter="k">k</span></span></a>
+        <a href="#skills" aria-label="Skills"><span class="footer-roll-label" aria-hidden="true"><span class="footer-roll-char" style="--letter-index:0" data-letter="S">S</span><span class="footer-roll-char" style="--letter-index:1" data-letter="k">k</span><span class="footer-roll-char" style="--letter-index:2" data-letter="i">i</span><span class="footer-roll-char" style="--letter-index:3" data-letter="l">l</span><span class="footer-roll-char" style="--letter-index:4" data-letter="l">l</span><span class="footer-roll-char" style="--letter-index:5" data-letter="s">s</span></span></a>
+      </nav>
+    </footer>
+    </div>
+  </div>
+  <div class="view-switch off" inert role="group" aria-label="Video、Work 和 Skills 视图">
+    <button type="button" data-step="-1" aria-label="上一件作品"><i></i></button>
+    <button type="button" data-mode="cards" aria-pressed="true"><i aria-hidden="true"></i>Cards</button>
+    <button type="button" data-mode="carousel" aria-pressed="false"><i aria-hidden="true"></i>Carousel</button>
+    <button type="button" data-step="1" aria-label="下一件作品"><i></i></button>
+  </div>
+  <dialog class="film-viewer" id="film-viewer" aria-labelledby="film-viewer-title">
+    <div class="film-viewer-content" hidden>
+      <div class="film-viewer-header">
+        <h2 id="film-viewer-title">VIOLET INDEX<span>完整影片</span></h2>
+        <select class="film-quality" aria-label="影片清晰度" hidden>
+          <option value="auto">自动</option>
+          <option value="uhd">4K · 60 fps</option>
+          <option value="hd">1080p · 60 fps</option>
+        </select>
+        <button class="film-viewer-close" type="button" aria-label="关闭影片，返回作品" autofocus>返回作品 <span aria-hidden="true">×</span></button>
+      </div>
+      <video class="film-viewer-video" controls playsinline preload="none" poster="assets/violet-index-cover.jpg" aria-label="VIOLET INDEX 完整有声影片"></video>
+      <button class="film-viewer-play" type="button" hidden>播放完整影片 ▷</button>
+      <p class="film-viewer-error" role="status" hidden>影片暂时无法播放。<a href="assets/violet-index-watch.mp4" target="_blank" rel="noopener noreferrer">直接打开影片 ↗</a></p>
+    </div>
+    <div class="film-transition" aria-hidden="true" hidden><img src="assets/rhein-snake-symbol.svg" width="44" height="44" alt=""></div>
+  </dialog>
+  <script type="module" src="skill-video.js?v=mobile-preview"></script>
+  <script type="module" src="carousel.js?v=mobile-preview"></script>
+</body>
+</html>

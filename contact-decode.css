@@ -1,0 +1,8 @@
+[data-contact-decode] { position: relative; display: inline-block; }
+.contact-decode-overlay { position: absolute; inset: 0; pointer-events: none; }
+.contact-decode-cell { position: absolute; display: block; overflow: hidden; white-space: pre; line-height: normal; }
+[data-contact-decode][data-decoding="true"] .contact-decode-source { opacity: 0; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  [data-contact-decode] .contact-decode-source { opacity: 1; }
+  .contact-decode-overlay { display: none; }
+}

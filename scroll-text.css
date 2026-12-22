@@ -1,0 +1,8 @@
+.hero-message[data-scroll-text] .scroll-text-word { white-space: nowrap; }
+.hero-message[data-scroll-text] .scroll-text-char { display: inline; color: var(--character-ink, #1c2333); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-message[data-scroll-text] .scroll-text-char { color: var(--character-base-ink, #1c2333); }
+}
+@media (forced-colors: active) {
+  .hero-message[data-scroll-text] .scroll-text-char { color: CanvasText; }
+}

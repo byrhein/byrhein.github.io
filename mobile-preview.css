@@ -1,0 +1,48 @@
+.forge-drag-toggle, .forge-drag-surface, .winter-diary-toggle { display: none; }
+
+@media (max-width: 760px) and (pointer: coarse) and (hover: none) and (any-hover: none) {
+  .forge-preview-demo[data-state="playing"] .forge-drag-toggle,
+  .winter-diary-toggle {
+    position: absolute;
+    z-index: 5;
+    bottom: 10px;
+    left: 10px;
+    display: inline-grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 13px;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 22px;
+    background: rgb(20 20 28 / 75%);
+    color: #fff;
+    font-size: 12px;
+    touch-action: manipulation;
+  }
+  .forge-preview-demo[data-forge-drag] .forge-drag-surface {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    touch-action: none;
+  }
+  .winter-diary-open { opacity: 1; }
+  [data-view="carousel"] .rail-frame[aria-hidden="true"] .winter-diary-toggle { visibility: hidden; }
+  [data-view="carousel"] .current .rail-frame:is(.blue-demo, .collage-demo) :is(.demo-topline, .demo-timeline) { opacity: 1; }
+  .video-demo .blue-scene::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    aspect-ratio: 9 / 16;
+    transform: translateX(-50%);
+    background: url('assets/attention-economy-cover.jpg') center / contain no-repeat;
+  }
+  .video-demo[data-active="true"] .blue-scene::after { visibility: hidden; }
+}
+
+@media (max-width: 760px) and (pointer: coarse) and (hover: none) and (any-hover: none) and (prefers-reduced-motion: no-preference) {
+  [data-view="cards"] .collage-demo:not([data-active="true"])[data-step="0"] .collage-scene { visibility: hidden; }
+  [data-view="cards"] .collage-demo:not([data-active="true"])[data-step="0"] .rail-art { display: grid; place-items: center; height: 100%; }
+  [data-view="cards"] .collage-demo .rail-art .poster { height: 88%; width: auto; max-width: 92%; object-fit: contain; }
+  [data-view="cards"] .collage-demo .rail-art .wing { display: none; }
+}

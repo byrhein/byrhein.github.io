@@ -1,0 +1,79 @@
+.forge-preview-demo .work-film-frame { background: #f7f7f7; }
+.forge-preview-demo :is(.work-film-cover, .forge-layers, .forge-layers > *) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.forge-preview-demo .forge-layers {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .32s ease;
+}
+.forge-preview-demo[data-state=playing] .forge-layers { opacity: 1; }
+.forge-preview-demo .forge-type { transition: none; }
+.forge-preview-demo .forge-sheen {
+  background: linear-gradient(118deg, transparent 30%, #ffffff0a 42%, #ffffff29 50%, #ffffff0a 58%, transparent 70%);
+  transform: translate(calc(var(--forge-x, 0) * 4.26%), calc(var(--forge-y, 0) * 4.6%));
+}
+[data-view=cards] #work #sbd-forge-card .pinfo p { line-height: 1.58; }
+[data-view=cards] #sbd-forge-card .forge-build { margin-top: 5px; }
+[data-view=carousel] #work #sbd-forge-card .pinfo p {
+  font-size: clamp(13px, 1.92cqw, 15px);
+  letter-spacing: 0;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+@container (min-width: 600px) {
+  [data-view=carousel] #work #sbd-forge-card .pinfo {
+    grid-template-columns: minmax(235px, 42fr) minmax(0, 58fr);
+    column-gap: clamp(16px, 3cqw, 32px);
+    padding-block: 15px 8px;
+    grid-template-rows: min-content auto min-content;
+  }
+  [data-view=carousel] #work #sbd-forge-card .forge-build {
+    grid-area: 2/1;
+    align-self: start;
+    margin-top: 4px;
+  }
+  [data-view=carousel] #work #sbd-forge-card .remotion-actions { margin-top: 3px; }
+  [data-view=carousel] #work #sbd-forge-card .pinfo .forge-art { align-self: center; }
+  [data-view=carousel] #work #sbd-forge-card .remotion-actions a { min-height: 34px; }
+}
+@container (max-width: 599px) {
+  [data-view=carousel] #work #sbd-forge-card .pinfo,
+  [data-view=carousel] #work #sbd-forge-card .pinfo-main { gap: 6px; }
+  [data-view=carousel] #work #sbd-forge-card .pinfo p { font-size: 14px; }
+}
+@media (max-height: 820px) {
+  [data-view=carousel] #work #sbd-forge-card .pinfo p { font-size: 13px; line-height: 1.46; }
+}
+@media (min-width: 761px) and (max-height: 760px) {
+  [data-view=carousel] #work #sbd-forge-card .pinfo {
+    grid-template-columns: minmax(254px, 45fr) minmax(0, 55fr);
+    column-gap: 14px;
+    margin-top: 20px;
+    padding-block: 12px 7px;
+  }
+  [data-view=carousel] #work #sbd-forge-card .ptitle h3 { font-size: 25px; }
+  [data-view=carousel] #work #sbd-forge-card .forge-build { margin-top: 2px; }
+}
+@media (max-width: 600px) and (max-height: 704px) {
+  [data-view=carousel] #work #sbd-forge-card .pinfo { padding: 12px 14px 7px; gap: 1px; }
+  [data-view=carousel] #work #sbd-forge-card .pinfo-main { gap: 3px; }
+  [data-view=carousel] #work #sbd-forge-card .pinfo p { line-height: 1.39; text-wrap: wrap; }
+  [data-view=carousel] #work #sbd-forge-card .remotion-actions a { min-height: 32px; }
+  [data-view=carousel] #work #sbd-forge-card .go .arr { width: 28px; height: 28px; }
+}
+@media (max-width: 400px) and (max-height: 690px) {
+  [data-view=carousel] #work { --rail-width: 82vw; --rail-top: 2px; --heading-gap: 8px; }
+  [data-view=carousel] #work #sbd-forge-card .pinfo { margin-top: 17px; }
+}
+@media (max-width: 340px) and (max-height: 665px) {
+  [data-view=carousel] #work { --rail-width: 88vw; }
+  [data-view=carousel] #work #sbd-forge-card .pinfo p { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge-preview-demo .forge-layers { transition: none; }
+}

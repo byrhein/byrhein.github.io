@@ -1,0 +1,20 @@
+html, body { background: transparent !important; }
+body { overflow: hidden; }
+.stage { min-height: 0; height: 100dvh; padding: 0; background: transparent; overflow: hidden; }
+.phone-placement { zoom: .52; transition: zoom .7s cubic-bezier(.76, 0, .24, 1); }
+.hint { display: none; }
+.md-device.iphone-17-pro.white { box-shadow: none; }
+@media (max-height: 750px) { .phone-placement { zoom: .48; } }
+@media (max-height: 620px) { .phone-placement { zoom: .368; } .stage { padding: 0; } }
+@media (max-width: 760px) { .phone-placement { zoom: .38; } .stage { padding: 0; } }
+@media (max-width: 280px) { .phone-placement { zoom: .23; } }
+@media (max-height: 120px) { .phone-placement { zoom: .14; } }
+/* The full device is 550px tall, including its metal bezel. */
+@supports (zoom: tan(atan2(1px, 1px))) {
+  .phone-placement { zoom: min(1.15, tan(atan2(90dvh, 550px))); line-height: 0; }
+  .md-device { line-height: normal; }
+}
+body.expand-to-site { background: #fff; }
+body.expand-to-site .stage { height: 100dvh; min-height: 100dvh; background: #fff; }
+body.expand-to-site .phone-placement { zoom: 1.15; }
+@media (prefers-reduced-motion: reduce) { .phone-placement { transition: none; } }
