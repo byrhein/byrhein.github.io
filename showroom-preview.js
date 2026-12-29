@@ -1,7 +1,7 @@
 import { claimMobilePreview, mobilePreview, registerMobilePreview } from './mobile-preview.js';
 
 import { revealShowroom } from './showroom-reveal.js';
-import { previewPlayer } from './preview-player.js?v=media-recovery-2';
+import { previewPlayer } from './preview-player.js?v=network-3';
 
 const stage = document.querySelector('[data-showroom-preview]');
 if (stage) {
@@ -25,13 +25,14 @@ if (stage) {
   const route = '#porsche-interactive-showroom';
   let page, observer, loadTimer, hoverTimer, animation, opener;
   let expanded = false, oldOverflow;
-  let previewRequested = false;
+  let previewRequested = false, pointerInside = false, pausedByUser = false;
   const orbitStart = 1; // The first second moves from the poster camera to the orbit.
   const player = previewPlayer(film, () => {
     if (previewRequested && !expanded) stage.setAttribute('data-orbit-visible','');
   }, () => { if (!expanded) stop(); });
 
   function preview() {
+    hoverTimer = 0;
     if (expanded || document.hidden || previewRequested) return;
     previewRequested = true;
     stage.dataset.state = 'loading';
@@ -47,6 +48,7 @@ if (stage) {
   function stop() {
     if (expanded) return;
     clearTimeout(hoverTimer);
+    hoverTimer = 0;
     clearTimeout(loadTimer);
     previewRequested = false;
     stage.removeAttribute('data-orbit-visible');
@@ -80,6 +82,7 @@ if (stage) {
 
   function start(cruise) {
     clearTimeout(hoverTimer);
+    hoverTimer = 0;
     if (page || (document.hidden && !expanded)) return;
     stage.dataset.state = 'loading';
     status.disabled = true;
@@ -225,19 +228,29 @@ if (stage) {
   registerMobilePreview(stage, { start: preview, stop });
   stage.addEventListener('railstop', stop);
   function resumeHover() {
-    if (!expanded && !reduced.matches && hover.matches && frame.matches(':hover')
-        && !stage.hasAttribute('aria-hidden') && !stage.closest('.moving, .dragging, .switching')) {
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(preview,120);
-    }
+    if (expanded || reduced.matches || !hover.matches || pausedByUser || hoverTimer || previewRequested) return;
+    if (!pointerInside && !frame.matches(':hover')) return;
+    if (stage.hasAttribute('aria-hidden') || stage.closest('.moving, .dragging, .switching')) return;
+    hoverTimer = setTimeout(preview,120);
   }
+  function trackPointer(event) {
+    if (event.pointerType === 'touch' || expanded) return;
+    // Pointer entry can precede the first :hover style update. Also handle
+    // a cover scrolling under the pointer while the card is being arranged.
+    pointerInside = true;
+    resumeHover();
+  }
+  frame.addEventListener('pointerenter', trackPointer);
+  frame.addEventListener('pointermove', trackPointer);
+  frame.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'touch') return;
+    pointerInside = pausedByUser = false;
+    stop();
+  });
   stage.addEventListener('railsettled', resumeHover);
   window.addEventListener('focus', resumeHover);
-  frame.addEventListener('pointerenter',event=>{
-    if (event.pointerType==='mouse') resumeHover();
-  });
-  frame.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch') stop()});
   toggle.addEventListener('click', () => {
+    pausedByUser = previewRequested;
     claimMobilePreview(stage, !previewRequested);
     if (previewRequested) stop();
     else preview();
@@ -251,10 +264,15 @@ if (stage) {
     if(expanded && !frame.contains(event.target)) returnButton.focus({preventScroll:true});
   });
   new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) stop();
-    else if (!expanded && !reduced.matches && !stage.hasAttribute('aria-hidden')) player.prepare();
+    if (!entry.isIntersecting) {
+      pointerInside = false;
+      stop();
+    } else if (!expanded && !reduced.matches && !stage.hasAttribute('aria-hidden')) {
+      if (!mobilePreview.matches) player.prepare();
+      resumeHover();
+    }
   }).observe(stage);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else resumeHover()});
   window.addEventListener('pagehide',()=>{close();stop()});
   window.addEventListener('pageshow',restoreRoute);
   window.addEventListener('hashchange',restoreRoute);

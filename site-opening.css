@@ -17,7 +17,20 @@ html[data-opening] { overflow:hidden; overscroll-behavior:none; }
   height:100%;
   pointer-events:none;
 }
-.paper-grain { background-size:490px; transform:translateZ(0); }
+.paper-grain { background-image:var(--grain); background-size:490px; transform:translateZ(0); }
+[data-opening="pending"] .site-opening::before {
+  content:"Loading";
+  position:absolute;
+  top:6%;
+  left:5%;
+  color:#152d22;
+  font:13px/2 Manrope,sans-serif;
+  width:127px;
+  border-bottom:6px dotted #63836c;
+}
+@media (max-width:700px) and (orientation:portrait) {
+  [data-opening="pending"] .site-opening::before { left:auto; right:5%; }
+}
 [data-opening] .site-header-shell { z-index:64; opacity:0; }
 [data-opening] .site-header-shell::before {
   --header-paper:#fbfcf9;

@@ -2,6 +2,7 @@ import { drawOpeningHill, pauseHero, releaseHero } from './hero.js';
 import { el, fade, clamp, mix } from './opening/easing.js';
 import { mountClimb } from './opening/mood.js';
 import { paintPen, penReady } from './opening/pen.js';
+import { openingImage } from './opening/assets.js';
 
 const root = document.documentElement;
 if (root.dataset.opening === 'pending') start();
@@ -28,7 +29,7 @@ function start() {
   let lastScroll = -Infinity;
   let velocity = 0;
   const resizeObserver = new ResizeObserver(resize);
-  const timeout = setTimeout(() => finish(false), 10000);
+  const timeout = setTimeout(() => finish(false), 22000);
   root.dataset.opening = 'loading';
   scrollTo({top:0, behavior:'instant'});
   content.inert = header.inert = true;
@@ -53,7 +54,6 @@ function start() {
     }
     releaseHero(previous);
     canvas.width = canvas.height = 1;
-    grain.style.removeProperty('background-image');
     if (markSeen) {
       try { sessionStorage.setItem('rhein-opening-seen', '1'); } catch {}
     }
@@ -158,7 +158,6 @@ function start() {
     t = inkTime = writing.coverAt;
     previous = 0;
     reveal = progress = target = 1;
-    grain.style.backgroundImage = 'url("' + images.grain.src + '")';
     resize();
     resizeObserver.observe(hero);
     glide(0, .69);
@@ -166,10 +165,7 @@ function start() {
   }
 
   function advance(amount) {
-    if (!ready) {
-      if (amount > 0) finish();
-      return;
-    }
+    if (!ready) return;
     if (!amount) return;
     if (reveal < .965 && !auto) {
       target = clamp(target + amount / (height * 1.45));
@@ -252,14 +248,13 @@ function start() {
   resize();
 
   async function load() {
-    const assets = ['portrait', 'fibers', 'tape', 'stamp', 'grain'].map(name => {
-      const image = new Image();
-      images[name] = image;
-      image.src = 'assets/opening/' + name + '.webp';
-      return image.decode();
-    });
-    assets.push(penReady, document.fonts.load('14px Manrope'));
-    const loaded = Promise.all(assets.map(task => task.then(() => { images.ready += 1 / assets.length; })));
+    // The inscription can start while the later collage layers arrive.
+    // A missing decorative layer or font must never dismiss the whole intro.
+    for (const name of ['fibers', 'tape', 'stamp']) {
+      openingImage(name).then(image => { images[name] = image; }, () => {});
+    }
+    const portrait = openingImage('portrait').then(image => { images.portrait = image; });
+    const loaded = Promise.all([portrait, penReady].map(task => task.then(() => { images.ready += .5; })));
     const modules = Promise.all([import('./opening/scene.js'), import('./opening/writing.js')]);
     modules.then(([art, type]) => {
       if (events.signal.aborted) return;
@@ -272,7 +267,6 @@ function start() {
     await Promise.all([loaded, modules]);
     if (events.signal.aborted) return;
     clearTimeout(timeout);
-    grain.style.backgroundImage = 'url("' + images.grain.src + '")';
     root.dataset.opening = 'playing';
     ready = true;
   }

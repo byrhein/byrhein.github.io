@@ -190,7 +190,7 @@ export function portrait(ctx,w,h,c,images,t,reveal,p){
   const y=phone?h*.39:medium?Math.max(h*.13,h*.48-w*.31):Math.max(.031*h,.4*h-.22*w);
   const slide=fade(p,.04,.82);
   // The stamp slides under the torn shoulder and travels with the cutout.
-  if(stamp>0){
+  if(stamp>0 && images.stamp){
     ctx.save();
     const dx=medium ? .81 : .84;
     const dy=medium ? .57 : .59;
@@ -219,7 +219,7 @@ export function portrait(ctx,w,h,c,images,t,reveal,p){
   smoke(ctx,t,mx,(reveal-.59)*1.7);
   ctx.restore();
 
-  if(tape>0){
+  if(tape>0 && images.tape){
     ctx.save();
     ctx.translate(x+size*(.51+mx*.018+.08*(1-tape)+slide*.1),
       y+size*(.082+my*.009-.105*(1-tape))-h*.2*slide);
@@ -252,6 +252,6 @@ export function sheet(ctx,w,h,page,images,reveal){
   ctx.translate(w/2,h*(page.sheetY+.49*(1-fade(reveal,.28,.86))));
   ctx.rotate(page.tilt*Math.PI/180);
   ctx.fillStyle='#fdfdfa';ctx.fillRect(-w,0,2*w+h,2*h);
-  ctx.drawImage(images.fibers,-w*.75,-.0631*w,w*1.5,.0982*w);
+  if(images.fibers)ctx.drawImage(images.fibers,-w*.75,-.0631*w,w*1.5,.0982*w);
   ctx.restore();
 }

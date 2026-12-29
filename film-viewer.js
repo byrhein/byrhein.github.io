@@ -2,7 +2,7 @@
 // https://showheyohtaki.github.io/motion-prompt/#092
 import { sampleFilmColor } from './film-color.js';
 import { filmFormats, selectFilm } from './film-quality.js';
-import { compatibleStream, limitedConnection } from './preview-player.js?v=media-recovery-2';
+import { compatibleStream, limitedConnection } from './preview-player.js?v=network-3';
 const dialog = document.querySelector('#film-viewer');
 const cards = document.querySelectorAll('.work-section .pcard:has(.work-film-demo)');
 if (dialog && cards.length && typeof dialog.showModal === 'function') {
@@ -194,7 +194,7 @@ if (dialog && cards.length && typeof dialog.showModal === 'function') {
     const name = card.querySelector('h3').textContent;
     title.firstChild.textContent = name;
     film.setAttribute('aria-label', `${name} 完整有声影片`);
-    film.poster = cover.src;
+    film.poster = cover.currentSrc || cover.src;
     const coverVisible = Number(getComputedStyle(cover).opacity) >= .5;
     setTransitionColor(coverVisible ? cover : preview);
     opener = link;

@@ -1,5 +1,5 @@
 import { claimMobilePreview, mobilePreview, registerMobilePreview } from './mobile-preview.js';
-import { previewPlayer } from './preview-player.js?v=media-recovery-2';
+import { previewPlayer } from './preview-player.js?v=network-3';
 
 const stage = document.querySelector('.video-demo');
 if (stage) {

@@ -1,12 +1,14 @@
 import { clamp, fade, mix, el } from './easing.js';
+import { openingImage } from './assets.js';
 
 function penLight(ctx,atlas,fraction) {
   const v=clamp(fraction)*12,idx=Math.floor(v);
+  const row=atlas.naturalHeight/13;
   ctx.clearRect(0,0,768,96);
-  ctx.drawImage(atlas,0,idx*144,1152,144,0,0,768,96);
+  ctx.drawImage(atlas,0,idx*row,atlas.naturalWidth,row,0,0,768,96);
   if(idx<12) {
     ctx.globalAlpha=v-idx;
-    ctx.drawImage(atlas,0,(idx+1)*144,1152,144,0,0,768,96);
+    ctx.drawImage(atlas,0,(idx+1)*row,atlas.naturalWidth,row,0,0,768,96);
     ctx.globalAlpha=1;
   }
 }
@@ -164,9 +166,8 @@ function penAction(){
 const pen = el('#pen');
 const layer = el('.pen-layer');
 const ctx = pen.getContext('2d');
-const atlas = new Image();
-atlas.src = 'assets/opening/studio.webp';
-export const penReady = atlas.decode();
+let atlas;
+export const penReady = openingImage('studio').then(image => { atlas = image; });
 let feedbackTimer = 0;
 let actionTime = 0;
 let previousLight = -1;

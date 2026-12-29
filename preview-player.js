@@ -1,7 +1,11 @@
+import { mobilePreview } from './mobile-preview.js';
+
 // Each low-bitrate clip is published in both formats under the same basename.
 export function compatibleStream(video, webm, withSound = false) {
   if (!webm) return;
   const codecs = withSound ? 'vp9, opus' : 'vp9';
+  const avc = withSound ? 'avc1.42E01E, mp4a.40.2' : 'avc1.42E01E';
+  if (mobilePreview.matches && video.canPlayType(`video/mp4; codecs="${avc}"`)) return webm.replace(/\.webm$/, '.mp4');
   if (video.canPlayType(`video/webm; codecs="${codecs}"`)) return webm;
   if (video.canPlayType('video/mp4')) return webm.replace(/\.webm$/, '.mp4');
 }
@@ -36,8 +40,9 @@ export function previewPlayer(video, onPlaying, onFailure) {
   const original = source?.src || video.src;
   const backup = compatibleStream(video, video.dataset.fallback);
   const needsBackup = !video.canPlayType('video/mp4; codecs="avc1.42E01E"');
-  let usingBackup = Boolean(backup && needsBackup);
+  let usingBackup = Boolean(backup && (needsBackup || mobilePreview.matches));
   let active = false, request = 0, timeout = 0;
+  let triedOther = false;
 
   function prepare() {
     if (active || video.preload === 'metadata' || navigator.connection?.saveData) return;
@@ -49,15 +54,17 @@ export function previewPlayer(video, onPlaying, onFailure) {
   function pause() {
     active = false;
     request++;
+    triedOther = false;
     clearBuffer();
     video.pause();
   }
 
   function recover(error) {
     if (!active) return;
-    if (backup && !usingBackup && error?.name !== 'NotAllowedError') {
+    if (backup && !triedOther && (!usingBackup || !needsBackup) && error?.name !== 'NotAllowedError') {
       const position = video.currentTime;
-      usingBackup = true;
+      triedOther = true;
+      usingBackup = !usingBackup;
       play(position);
       return;
     }
@@ -66,11 +73,11 @@ export function previewPlayer(video, onPlaying, onFailure) {
   }
 
   function watchBuffer() {
-    if (!active || !backup || usingBackup || timeout) return;
+    if (!active || !backup || timeout) return;
     timeout = setTimeout(() => {
       timeout = 0;
       if (active && video.readyState < 3) recover();
-    }, 4200);
+    }, usingBackup || triedOther ? 10500 : 4200);
   }
   function clearBuffer() {
     clearTimeout(timeout);
@@ -81,7 +88,7 @@ export function previewPlayer(video, onPlaying, onFailure) {
     const ticket = ++request;
     active = true;
     clearBuffer();
-    if (backup && !video.readyState && limitedConnection()) usingBackup = true;
+    if (!triedOther && backup && !video.readyState && (mobilePreview.matches || limitedConnection())) usingBackup = true;
     const target = usingBackup ? backup : original;
     const selected = video.src || video.currentSrc || source?.src;
     if (video.error || video.networkState === 3 || selected !== new URL(target, document.baseURI).href) {

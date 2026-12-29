@@ -414,7 +414,7 @@ html.switching, .plist { overflow-anchor:none; }
 [data-view=carousel] #video :is([data-project=lily-film],[data-project=antonelli-film]) {
   --mount:color-mix(in srgb,var(--paper) 94%,var(--ink));
   --wash:color-mix(in srgb,var(--mount) 73%,transparent);
-  background:linear-gradient(var(--wash),var(--wash)), var(--mount) url('./assets/opening/grain.webp') repeat 0 0 / 490px;
+  background:linear-gradient(var(--wash),var(--wash)), var(--mount) var(--grain) repeat 0 0 / 490px;
   outline:1px solid color-mix(in srgb,var(--ink) 9%,transparent);
   outline-offset:-1px;
 }

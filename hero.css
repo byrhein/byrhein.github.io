@@ -1,10 +1,13 @@
 @font-face { font-family: 'Josefin Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/josefin-sans-500.ttf') format('truetype'); }
 @font-face { font-family: Manrope; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/manrope-400.ttf') format('truetype'); }
 @font-face { font-family: 'Rhein Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/rhein-serif-regular.woff2') format('woff2'); }
-:root { --paper: #f9fbfc; --site-gutter: min(8vw, 115.2px); --site-header-height: 100px; }
+:root { --paper: #f9fbfc; --site-gutter: min(8vw, 115.2px); --site-header-height: 100px; --grain: url('./assets/opening/grain.webp'); }
+@media (pointer: coarse) and (hover: none) {
+  :root { --grain: url('./assets/mobile/grain.webp'); }
+}
 body { background: var(--paper); isolation: isolate; }
 .bg-grid {
-  background: url('./assets/opening/grain.webp') repeat 0 0 / 490px;
+  background: var(--grain) repeat 0 0 / 490px;
   opacity: .32;
   filter: grayscale(1);
 }
@@ -12,7 +15,7 @@ body { background: var(--paper); isolation: isolate; }
 [data-theme="dark"] .bg-grid { opacity: .19; }
 [data-theme="light"][data-view="cards"] .pcard {
   background-color: #fff;
-  background-image: linear-gradient(#fcfdffdc, #fcfdffdc), url('./assets/opening/grain.webp');
+  background-image: linear-gradient(#fcfdffdc, #fcfdffdc), var(--grain);
   background-size: 490px;
 }
 

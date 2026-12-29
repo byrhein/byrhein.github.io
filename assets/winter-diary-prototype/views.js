@@ -1,6 +1,7 @@
 const palette = { '棕色': ['cocoa', '#b49a84'], '白色': ['snow', '#eee9df'], '粉色': ['blush', '#e7c0c8'], '蓝色': ['blue', '#aebdce'] };
 const captions = ['A little calendar for winter days.', 'A cozy day in cocoa.', 'Soft knits and slower days.', 'A song for a snowy day.', 'A little moment in the light.', 'A little pink, a little joy.', 'Headphones on, winter world off.', 'A little blue to share with you.', 'Coffee, sunshine and soft blue.', 'Collecting little November moments.'];
-const src = index => `assets/${encodeURIComponent(photos[index])}`;
+const compact = matchMedia('(pointer: coarse) and (hover: none)').matches;
+const src = index => compact ? `../mobile/diary-${index}.webp` : `assets/${encodeURIComponent(photos[index])}`;
 const escapeText = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const icon = name => icons[name] || '';
 const avatar = (small = false) => `<span class="${small ? 'mini-avatar' : 'avatar'}"><img src="${src(1)}" alt="" width="58" height="58"></span>`;

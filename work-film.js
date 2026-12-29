@@ -1,5 +1,5 @@
 import { claimMobilePreview, mobilePreview, registerMobilePreview } from './mobile-preview.js';
-import { previewPlayer } from './preview-player.js?v=media-recovery-2';
+import { previewPlayer } from './preview-player.js?v=network-3';
 
 document.querySelectorAll('.work-film-demo:not([data-showroom-preview])').forEach(stage => {
   const video = stage.querySelector('video');
@@ -121,7 +121,7 @@ document.querySelectorAll('.work-film-demo:not([data-showroom-preview])').forEac
   });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting && entry.intersectionRatio >= .45;
-    if (visible && !reduced.matches && !stage.hasAttribute('aria-hidden')) player.prepare();
+    if (visible && !mobilePreview.matches && !reduced.matches && !stage.hasAttribute('aria-hidden')) player.prepare();
     if (visible && stage.matches(':hover')) enterPreview();
     sync();
   }, { threshold: [0, .45] }).observe(stage);
