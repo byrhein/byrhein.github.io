@@ -2,6 +2,29 @@
 :is(#video, #work) .pcard:has(:is(.work-film-demo, .work-project-demo)) .pinfo { padding: 0; }
 .work-film-demo { height: auto; max-width: none; margin: 0; aspect-ratio: 16 / 9; }
 .work-film-frame { position: absolute; inset: 0; overflow: hidden; background: #f7f5f5; border-radius: 8px; }
+.work-film-demo[data-state="loading"]:not([data-orbit-visible]) .work-film-frame::after,
+.work-film-demo[data-state="loading"] .work-film-frame:popover-open::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 4%;
+  width: 19%;
+  height: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+  background: var(--leaf-green, #a4d277);
+  box-shadow: 0 1px 2px #16201440;
+  animation: preview-buffer 1.15s .55s ease-in-out infinite alternate backwards;
+}
+@keyframes preview-buffer {
+  from { opacity: 0; transform: translateX(0); }
+  25%, 75% { opacity: 1; }
+  to { opacity: 0; transform: translateX(370%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-film-demo[data-state="loading"] .work-film-frame::after { animation: none !important; }
+}
 .work-film, .work-film-cover { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 .work-film { opacity: 0; transition: opacity .2s ease; }
 .work-film-demo[data-state="playing"] .work-film { opacity: 1; }
@@ -105,11 +128,13 @@
 .work-film-frame:popover-open::backdrop { background: transparent; }
 .work-film-frame:popover-open .showroom-preview-page { pointer-events: auto; }
 .work-film-frame:popover-open :is(.work-film-open,.work-film-controls) { display: none; }
-.showroom-return {
+.showroom-return, .showroom-status {
   position: absolute; top: 6px; left: 8px; z-index: 3; padding: 5px 11px;
   background: #131313e8; color: #eee; border: 1px solid #ffffff40; border-radius: 20px;
   font: 12px/1.4 Arial,"PingFang SC",sans-serif; cursor: pointer;
 }
+.showroom-status { left: auto; right: 8px; }
+.showroom-status:disabled { cursor: progress; }
 @media (prefers-reduced-motion: reduce) {
   #porsche-showroom-card .work-film-frame .work-film-cover { transition: none; }
 }

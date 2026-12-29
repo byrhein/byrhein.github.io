@@ -1,6 +1,7 @@
 import { claimMobilePreview, mobilePreview, registerMobilePreview } from './mobile-preview.js';
 
 import { revealShowroom } from './showroom-reveal.js';
+import { previewPlayer } from './preview-player.js';
 
 const stage = document.querySelector('[data-showroom-preview]');
 if (stage) {
@@ -15,30 +16,32 @@ if (stage) {
   returnButton.className = 'showroom-return';
   returnButton.textContent = '返回作品集';
   returnButton.hidden = true;
-  frame.append(returnButton);
+  const status = document.createElement('button');
+  status.type = 'button';
+  status.className = 'showroom-status';
+  status.hidden = true;
+  frame.append(returnButton, status);
   stage.querySelector('.work-film-controls').hidden = false;
   const route = '#porsche-interactive-showroom';
   let page, observer, loadTimer, hoverTimer, animation, opener;
   let expanded = false, oldOverflow;
   let previewRequested = false;
   const orbitStart = 1; // The first second moves from the poster camera to the orbit.
+  const player = previewPlayer(film, () => {
+    if (previewRequested && !expanded) stage.setAttribute('data-orbit-visible','');
+  }, () => { if (!expanded) stop(); });
 
   function preview() {
     if (expanded || document.hidden || previewRequested) return;
     previewRequested = true;
-    film.currentTime = reduced.matches ? orbitStart : 0;
+    stage.dataset.state = 'loading';
     toggle.textContent = 'Ⅱ';
     toggle.setAttribute('aria-label','停止展厅自动巡游');
     toggle.setAttribute('aria-pressed','true');
-    film.play().catch(error => { if (error.name !== 'AbortError' && !expanded) stop(); });
+    player.play(reduced.matches ? orbitStart : 0);
   }
-  film.addEventListener('playing', () => {
-    if (previewRequested && !expanded) stage.setAttribute('data-orbit-visible','');
-  });
   film.addEventListener('ended', () => {
-    if (!previewRequested) return;
-    film.currentTime = orbitStart;
-    film.play().catch(() => { if (!expanded) stop(); });
+    if (previewRequested && !expanded) player.play(orbitStart);
   });
 
   function stop() {
@@ -47,10 +50,11 @@ if (stage) {
     clearTimeout(loadTimer);
     previewRequested = false;
     stage.removeAttribute('data-orbit-visible');
-    film.pause();
+    player.pause();
     observer?.disconnect();
     page?.remove();
     page = null;
+    status.hidden = true;
     stage.dataset.state = 'cover';
     toggle.textContent = '▷';
     toggle.setAttribute('aria-label','播放展厅自动巡游');
@@ -58,14 +62,29 @@ if (stage) {
   }
 
   function failed() {
-    if (expanded) location.replace(link.href);
-    else stop();
+    if (!expanded) return;
+    clearTimeout(loadTimer);
+    status.hidden = false;
+    status.disabled = false;
+    status.textContent = '展厅加载受阻 · 点击重试';
   }
+
+  status.addEventListener('click', () => {
+    if (!expanded || status.disabled) return;
+    observer?.disconnect();
+    page?.remove();
+    page = null;
+    start(!reduced.matches);
+    returnButton.focus({ preventScroll: true });
+  });
 
   function start(cruise) {
     clearTimeout(hoverTimer);
     if (page || (document.hidden && !expanded)) return;
     stage.dataset.state = 'loading';
+    status.disabled = true;
+    status.textContent = '正在加载展厅…';
+    status.hidden = false;
     const instance = document.createElement('iframe');
     page = instance;
     page.className = 'showroom-preview-page';
@@ -84,7 +103,16 @@ if (stage) {
         if (expanded && event.key === 'Escape' && !doc.fullscreenElement) requestReturn();
       });
       function reveal() {
-        if (!loading.hidden || drive.disabled || page !== instance) return;
+        if (page !== instance) return;
+        if (!loading.hidden || drive.disabled) {
+          const percent = loading.querySelector('#loading-percent');
+          if (!percent) { failed(); return; }
+          status.textContent = '正在加载展厅 ' + percent.textContent;
+          clearTimeout(loadTimer);
+          loadTimer = setTimeout(failed, 90000);
+          return;
+        }
+        status.hidden = true;
         observer.disconnect();
         clearTimeout(loadTimer);
         if (stage.hasAttribute('data-orbit-visible') && !film.paused && film.currentTime < orbitStart) {
@@ -93,7 +121,7 @@ if (stage) {
       }
       function transfer() {
         if (page !== instance) return;
-        film.pause();
+        player.pause();
         if (stage.hasAttribute('data-orbit-visible') && film.duration > 0) {
           doc.dispatchEvent(new doc.defaultView.CustomEvent('portfolio-orbit-resume', {
             detail: Math.max(0, film.currentTime - orbitStart) / (film.duration - orbitStart)
@@ -105,12 +133,12 @@ if (stage) {
         }
       }
       observer = new MutationObserver(reveal);
-      observer.observe(loading, {attributes:true, attributeFilter:['hidden']});
+      observer.observe(loading, {attributeFilter:['hidden'], childList:true, subtree:true});
       observer.observe(drive, {attributes:true, attributeFilter:['disabled']});
       reveal();
     }, {once:true});
     frame.prepend(page);
-    loadTimer = setTimeout(failed, 20000);
+    loadTimer = setTimeout(failed, 90000);
     toggle.textContent = 'Ⅱ';
     toggle.setAttribute('aria-label','停止展厅自动巡游');
     toggle.setAttribute('aria-pressed','true');
@@ -196,8 +224,17 @@ if (stage) {
   });
   registerMobilePreview(stage, { start: preview, stop });
   stage.addEventListener('railstop', stop);
+  function resumeHover() {
+    if (!expanded && !reduced.matches && hover.matches && frame.matches(':hover')
+        && !stage.hasAttribute('aria-hidden') && !stage.closest('.moving, .dragging, .switching')) {
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(preview,120);
+    }
+  }
+  stage.addEventListener('railsettled', resumeHover);
+  window.addEventListener('focus', resumeHover);
   frame.addEventListener('pointerenter',event=>{
-    if (!expanded && !reduced.matches && event.pointerType==='mouse') hoverTimer=setTimeout(preview,120);
+    if (event.pointerType==='mouse') resumeHover();
   });
   frame.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch') stop()});
   toggle.addEventListener('click', () => {
@@ -213,7 +250,10 @@ if (stage) {
   document.addEventListener('focusin',event=>{
     if(expanded && !frame.contains(event.target)) returnButton.focus({preventScroll:true});
   });
-  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(stage);
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) stop();
+    else if (!expanded && !reduced.matches && !stage.hasAttribute('aria-hidden')) player.prepare();
+  }).observe(stage);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   window.addEventListener('pagehide',()=>{close();stop()});
   window.addEventListener('pageshow',restoreRoute);
@@ -222,4 +262,5 @@ if (stage) {
   hover.addEventListener('change',stop);
   stop();
   restoreRoute();
+  resumeHover();
 }

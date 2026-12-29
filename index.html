@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
+  <link rel="modulepreload" href="mobile-preview.js">
+  <link rel="modulepreload" href="preview-player.js">
+  <link rel="modulepreload" href="film-quality.js">
+  <link rel="modulepreload" href="film-color.js">
   <script src="theme.js"></script>
   <meta name="description" content="Rhein 的个人创作：影像、交互网站与 AI Skills。Keep pushing.">
   <title>Rhein — Keep pushing.</title>
@@ -14,8 +18,8 @@
   <link rel="stylesheet" href="scroll-text.css">
   <link rel="stylesheet" href="site-navigation.css?v=sbd-forge">
   <link rel="stylesheet" href="skill-video.css">
-  <link rel="stylesheet" href="work-film.css?v=sbd-forge">
-  <link rel="stylesheet" href="film-viewer.css?v=back-on-me">
+  <link rel="stylesheet" href="work-film.css?v=media-recovery-1">
+  <link rel="stylesheet" href="film-viewer.css?v=media-recovery-1">
   <link rel="stylesheet" href="outro.css?v=outro-grace-1118">
   <link rel="stylesheet" href="cursor-follow.css">
   <link rel="stylesheet" href="contact-decode.css">
@@ -54,10 +58,10 @@
   <script type="module" src="outro.js?v=outro-grace-1118"></script>
   <script type="module" src="cursor-follow.js"></script>
   <script type="module" src="contact-decode.js"></script>
-  <script type="module" src="work-film.js?v=mobile-preview"></script>
+  <script type="module" src="work-film.js?v=media-recovery-1"></script>
   <script type="module" src="forge-preview.js?v=mobile-preview"></script>
-  <script type="module" src="showroom-preview.js?v=mobile-preview"></script>
-  <script type="module" src="film-viewer.js?v=back-on-me"></script>
+  <script type="module" src="showroom-preview.js?v=media-recovery-1"></script>
+  <script type="module" src="film-viewer.js?v=media-recovery-1"></script>
   <script type="module" src="winter-diary-transition.js?v=winter-card-transition-1202o"></script>
   <script type="module" src="winter-diary-gallery.js?v=mobile-preview"></script>
 </head>
@@ -193,12 +197,12 @@
         <div class="section-heading"><h2 id="video-title">Video</h2><span class="section-note">影像 / 动画短片</span><span class="rail-counter" aria-live="polite" aria-atomic="true"><b>01</b><span>/</span>06</span></div>
         <div class="plist">
           <div class="card-hitbox roll-band">
-            <article class="pcard" id="back-on-me-card" aria-labelledby="back-on-me-title"
+            <article class="pcard" id="back-on-me-card" data-film-fallback="assets/stream/back-on-me-watch.webm" aria-labelledby="back-on-me-title"
               data-hevc-film="https://fapaakaziukti8yp.public.blob.vercel-storage.com/back-on-me/Back-on-Me-4K60-10bit.mp4"
               data-hd-film="assets/back-on-me/hd.mp4">
               <div class="stage work-film-demo" role="group" aria-label="Back on me：23 秒静音预览" data-state="cover" data-cover-dissolve>
                 <div class="work-film-frame">
-                  <video class="work-film" muted loop playsinline preload="none" poster="assets/back-on-me/cover.jpg" width="1920" height="1080" aria-label="Back on me 年度动画总结，23 秒精剪">
+                  <video data-fallback="assets/stream/back-on-me-preview.webm" class="work-film" muted loop playsinline preload="none" poster="assets/back-on-me/cover.jpg" width="1920" height="1080" aria-label="Back on me 年度动画总结，23 秒精剪">
                     <source src="assets/back-on-me/preview.mp4?v=23s-76e94b7b" type="video/mp4">
                   </video>
                   <img class="work-film-cover" src="assets/back-on-me/cover.jpg" width="2400" height="1350" alt="黑白胶片上写着粉色的 back on me，鼠标指针飞向一本 How to Ask">
@@ -222,10 +226,10 @@
             </article>
           </div>
           <div class="card-hitbox roll-band media-right">
-            <article class="pcard" id="violet-index-card" aria-labelledby="violet-index-title">
+            <article class="pcard" id="violet-index-card" data-film-fallback="assets/stream/violet-index-watch.webm" aria-labelledby="violet-index-title">
               <div class="stage work-film-demo" role="group" aria-label="VIOLET INDEX：动漫 PV 静音预览" data-state="cover">
                 <div class="work-film-frame">
-                  <video class="work-film" muted loop playsinline preload="none" poster="assets/violet-index-cover.jpg" width="960" height="540" aria-label="VIOLET INDEX：八秒动漫预览">
+                  <video data-fallback="assets/stream/violet-index-preview.webm" class="work-film" muted loop playsinline preload="none" poster="assets/violet-index-cover.jpg" width="960" height="540" aria-label="VIOLET INDEX：八秒动漫预览">
                     <source src="assets/violet-index-preview.mp4" type="video/mp4">
                   </video>
                   <img class="work-film-cover" src="assets/violet-index-cover.jpg" width="1280" height="720" alt="动漫中的时钟虹膜眼睛特写">
@@ -243,10 +247,10 @@
             </article>
           </div>
           <div class="card-hitbox roll-band">
-            <article class="pcard" id="remotion-film-card" aria-labelledby="remotion-film-title">
+            <article class="pcard" id="remotion-film-card" data-film-fallback="assets/stream/remotion-film-watch.webm" aria-labelledby="remotion-film-title">
               <div class="stage work-film-demo" role="group" aria-label="Remotion 代码动画：静音预览" data-state="cover">
                 <div class="work-film-frame">
-                  <video class="work-film" muted loop playsinline preload="none" poster="assets/remotion-film-cover.jpg" width="960" height="540" aria-label="Remotion 代码动画预览">
+                  <video data-fallback="assets/stream/remotion-film-preview-27-end.webm" class="work-film" muted loop playsinline preload="none" poster="assets/remotion-film-cover.jpg" width="960" height="540" aria-label="Remotion 代码动画预览">
                     <source src="assets/remotion-film-preview-27-end.mp4" type="video/mp4">
                   </video>
                   <img class="work-film-cover" src="assets/remotion-film-cover.jpg" width="1600" height="900" alt="电影摄影机蓝图与代码封面">
@@ -261,10 +265,10 @@
             </article>
           </div>
           <div class="card-hitbox roll-band media-right">
-            <article class="pcard" id="rea-film-card" aria-labelledby="rea-film-title">
+            <article class="pcard" id="rea-film-card" data-film-fallback="assets/stream/rea-film-watch.webm" aria-labelledby="rea-film-title">
               <div class="stage work-film-demo" role="group" aria-label="REA product film：静音预览" data-state="cover">
                 <div class="work-film-frame">
-                  <video class="work-film" muted loop playsinline preload="none" poster="assets/rea-film-cover.png" width="960" height="540" aria-label="REA product film 预览">
+                  <video data-fallback="assets/stream/rea-film-preview.webm" class="work-film" muted loop playsinline preload="none" poster="assets/rea-film-cover.png" width="960" height="540" aria-label="REA product film 预览">
                     <source src="assets/rea-film-preview.mp4" type="video/mp4">
                   </video>
                   <img class="work-film-cover" src="assets/rea-film-cover.png" width="1920" height="1080" alt="REA 产品宣传片封面：让界面开始讲故事，蓝白界面与 Notion 案例页面">
@@ -279,10 +283,10 @@
             </article>
           </div>
           <div class="card-hitbox roll-band">
-            <article class="pcard" id="antonelli-film-card" aria-labelledby="antonelli-film-title">
+            <article class="pcard" id="antonelli-film-card" data-film-fallback="assets/stream/antonelli-watch.webm" aria-labelledby="antonelli-film-title">
               <div class="stage work-film-demo" role="group" aria-label="Kimi Antonelli：短片静音预览" data-state="cover">
                 <div class="work-film-frame">
-                  <video class="work-film" muted loop playsinline preload="none" poster="assets/antonelli-cover.jpg" width="960" height="540" aria-label="Kimi Antonelli 短片预览">
+                  <video data-fallback="assets/stream/antonelli-preview.webm" class="work-film" muted loop playsinline preload="none" poster="assets/antonelli-cover.jpg" width="960" height="540" aria-label="Kimi Antonelli 短片预览">
                     <source src="assets/antonelli-preview.mp4" type="video/mp4">
                   </video>
                   <img class="work-film-cover" src="assets/antonelli-cover.jpg" width="1082" height="1454" alt="Kimi Antonelli 身穿梅赛德斯车队赛车服的肖像">
@@ -298,10 +302,10 @@
             </article>
           </div>
           <div class="card-hitbox roll-band media-right">
-            <article class="pcard" id="lily-film-card" aria-labelledby="lily-film-title">
+            <article class="pcard" id="lily-film-card" data-film-fallback="assets/stream/lily-watch.webm" aria-labelledby="lily-film-title">
               <div class="stage work-film-demo work-film-portrait" role="group" aria-label="Lily 短片静音预览" data-state="cover">
                 <div class="work-film-frame">
-                  <video class="work-film" data-start="1.3" muted playsinline preload="none" poster="assets/lily-cover.jpg" width="540" height="960" aria-label="Lily 变装短片预览">
+                  <video data-fallback="assets/stream/lily-preview.webm" class="work-film" data-start="1.3" muted playsinline preload="none" poster="assets/lily-cover.jpg" width="540" height="960" aria-label="Lily 变装短片预览">
                     <source src="assets/lily-preview.mp4" type="video/mp4">
                   </video>
                   <img class="work-film-cover" src="assets/lily-cover.jpg" width="1080" height="1920" alt="虚拟数字人 Lily 的面部特写">
@@ -386,10 +390,10 @@
             </article>
           </div>
           <div class="card-hitbox roll-band">
-            <article class="pcard" id="lingge-card" aria-labelledby="lingge-title">
+            <article class="pcard" id="lingge-card" data-film-fallback="assets/stream/lingge-watch.webm" aria-labelledby="lingge-title">
               <div class="stage work-film-demo" role="group" aria-label="华贸中心与 Lingge!：游戏概念 PV 静音预览" data-state="cover">
                 <div class="work-film-frame">
-                  <video class="work-film" muted loop playsinline preload="none" poster="assets/lingge-cover.jpg" width="1008" height="576" aria-label="Travel of Linggers 游戏概念 PV 预览">
+                  <video data-fallback="assets/stream/lingge-preview.webm" class="work-film" muted loop playsinline preload="none" poster="assets/lingge-cover.jpg" width="1008" height="576" aria-label="Travel of Linggers 游戏概念 PV 预览">
                     <source src="assets/lingge-preview.mp4" type="video/mp4">
                   </video>
                   <img class="work-film-cover" src="assets/lingge-cover.jpg" width="2848" height="1600" alt="华贸 Linggers 六位赛博角色合集">
@@ -414,7 +418,7 @@
             <article class="pcard" id="porsche-showroom-card" aria-labelledby="porsche-showroom-title">
               <div class="stage work-film-demo" data-showroom-preview role="group" aria-label="Porsche GT3 R 完整展厅自动巡游" data-state="cover">
                 <div class="work-film-frame">
-                  <video class="showroom-orbit-film" muted playsinline preload="none" width="1440" height="810" src="assets/porsche-showroom-orbit.mp4?v=camera-entry" aria-hidden="true"></video>
+                  <video data-fallback="assets/stream/porsche-showroom-orbit.webm" class="showroom-orbit-film" muted playsinline preload="none" width="1440" height="810" src="assets/porsche-showroom-orbit.mp4?v=camera-entry" aria-hidden="true"></video>
                   <img class="work-film-cover" src="assets/porsche-gt3-front.jpg?v=showroom-full" width="1440" height="810" alt="黑色展厅中的金黑 Porsche GT3 R，前侧车头与倒影，背后是 PORSCHE 字样">
                   <a class="work-film-open" data-project-link href="assets/porsche-showroom/index.html" aria-label="打开 Porsche GRT3 R—UX 完整展厅"></a>
                   <div class="work-film-controls" hidden><button class="work-film-toggle" type="button" aria-label="播放作品预览" aria-pressed="false">▷</button></div>
@@ -434,10 +438,10 @@
             </article>
           </div>
           <div class="card-hitbox roll-band">
-            <article class="pcard" id="signal-card" aria-labelledby="signal-title">
+            <article class="pcard" id="signal-card" data-film-fallback="assets/stream/signal-watch.webm" aria-labelledby="signal-title">
               <div class="stage work-film-demo" data-cover-dissolve data-state="cover" role="group" aria-label="Signal 产品宣传片静音预览">
                 <div class="work-film-frame">
-                  <video class="work-film" muted loop playsinline preload="none" poster="assets/signal-cover.jpg" width="960" height="540" aria-label="Signal 内容监测看板宣传片预览"><source src="assets/signal-preview.mp4" type="video/mp4"></video>
+                  <video data-fallback="assets/stream/signal-preview.webm" class="work-film" muted loop playsinline preload="none" poster="assets/signal-cover.jpg" width="960" height="540" aria-label="Signal 内容监测看板宣传片预览"><source src="assets/signal-preview.mp4" type="video/mp4"></video>
                   <img class="work-film-cover" loading="lazy" src="assets/signal-cover.jpg" width="1920" height="1080" alt="Signal 宣传封面，双设备展示内容看板">
                   <a class="work-film-open" href="https://lee-study154.github.io/signal-content-board/assets/readme/signal-promo-4k60.mp4" target="_blank" rel="noopener noreferrer" aria-label="观看 Signal 完整宣传片"></a>
                   <div class="work-film-controls" hidden><button class="work-film-toggle" type="button" aria-label="播放作品预览" aria-pressed="false">▷</button></div>
@@ -516,7 +520,7 @@
                   <button class="video-replay" type="button" aria-label="重播插画视频">↻</button>
                 </div></div>
                 <div class="blue-scene">
-                  <video class="skill-film" muted loop playsinline preload="none" poster="assets/attention-economy-cover.jpg" width="540" height="960" aria-label="The Attention Economy：原片第25秒至结尾的竖屏插画预览">
+                  <video data-fallback="assets/stream/attention-economy-portrait-25-end.webm" class="skill-film" muted loop playsinline preload="none" poster="assets/attention-economy-cover.jpg" width="540" height="960" aria-label="The Attention Economy：原片第25秒至结尾的竖屏插画预览">
                     <source src="assets/attention-economy-portrait-25-end.mp4" type="video/mp4">
                   </video>
                 </div>
@@ -597,6 +601,7 @@
           <option value="auto">自动</option>
           <option value="uhd">4K · 60 fps</option>
           <option value="hd">1080p · 60 fps</option>
+          <option value="stream">流畅 · 720p</option>
         </select>
         <button class="film-viewer-close" type="button" aria-label="关闭影片，返回作品" autofocus>返回作品 <span aria-hidden="true">×</span></button>
       </div>
@@ -606,7 +611,7 @@
     </div>
     <div class="film-transition" aria-hidden="true" hidden><img src="assets/rhein-snake-symbol.svg" width="44" height="44" alt=""></div>
   </dialog>
-  <script type="module" src="skill-video.js?v=mobile-preview"></script>
+  <script type="module" src="skill-video.js?v=media-recovery-1"></script>
   <script type="module" src="carousel.js?v=mobile-preview"></script>
 </body>
 </html>

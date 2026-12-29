@@ -1,4 +1,5 @@
 import { claimMobilePreview, mobilePreview, registerMobilePreview } from './mobile-preview.js';
+import { previewPlayer } from './preview-player.js';
 
 document.querySelectorAll('.work-film-demo:not([data-showroom-preview])').forEach(stage => {
   const video = stage.querySelector('video');
@@ -9,12 +10,22 @@ document.querySelectorAll('.work-film-demo:not([data-showroom-preview])').forEac
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
   const viewer = document.querySelector('#film-viewer');
-  let visible = false, pointerInside = false, userPaused = false, optedIn = false, failed = false;
-  let timer = 0, revision = 0, starting = false, mobileAuto = false;
+  let visible = false, pointerInside = false, userPaused = false, optedIn = false;
+  let timer = 0, starting = false, mobileAuto = false;
   video.muted = true;
   stage.querySelector('.work-film-controls').hidden = false;
   const wantsPreview = () => optedIn || (mobilePreview.matches ? mobileAuto : pointerInside);
-  const allowed = () => visible && wantsPreview() && !document.hidden && !viewer?.open && !userPaused && !failed && (!reduced.matches || optedIn);
+  const player = previewPlayer(video, () => {
+    starting = false;
+    stage.dataset.state = 'playing';
+    render();
+  }, () => {
+    starting = false;
+    userPaused = true;
+    if (mobilePreview.matches) claimMobilePreview(stage, false);
+    stage.dataset.state = 'cover';
+    render();
+  });
 
   function render() {
     const active = starting || !video.paused;
@@ -26,8 +37,7 @@ document.querySelectorAll('.work-film-demo:not([data-showroom-preview])').forEac
     clearTimeout(timer);
     timer = 0;
     starting = false;
-    revision++;
-    video.pause();
+    player.pause();
   }
   function reset() {
     cancel();
@@ -35,49 +45,26 @@ document.querySelectorAll('.work-film-demo:not([data-showroom-preview])').forEac
     if (!dissolve && video.readyState) video.currentTime = previewStart;
     render();
   }
-  async function play(ticket) {
+  function play() {
     timer = 0;
-    if (ticket !== revision || !allowed()) return;
     starting = true;
     render();
-    try {
-      if (video.currentTime < previewStart) video.currentTime = previewStart;
-      if (dissolve && stage.dataset.state === 'loading' && video.readyState) video.currentTime = 0;
-      await video.play();
-      if (ticket !== revision || !allowed()) {
-        if (!allowed()) video.pause();
-        return;
-      }
-      stage.dataset.state = 'playing';
-    } catch {
-      if (ticket !== revision) return;
-      userPaused = true;
-      if (mobilePreview.matches) claimMobilePreview(stage, false);
-      stage.dataset.state = 'cover';
-    } finally {
-      if (ticket === revision) { starting = false; render(); }
-    }
+    player.play(stage.dataset.state === 'loading' ? previewStart : undefined);
   }
   video.addEventListener('ended', () => {
-    if (!allowed()) { reset(); return; }
     video.currentTime = previewStart;
-    video.play().catch(() => {
-      failed = true;
-      stage.dataset.state = 'cover';
-      render();
-    });
+    sync();
   });
   function sync() {
-    if (!visible || !wantsPreview() || document.hidden || viewer?.open || (reduced.matches && !optedIn) || failed) { reset(); return; }
+    if (!visible || !wantsPreview() || document.hidden || viewer?.open || (reduced.matches && !optedIn)) { reset(); return; }
     if (userPaused) { cancel(); render(); return; }
     if (timer || starting || !video.paused) return;
-    const ticket = ++revision;
-    if (stage.dataset.state === 'playing') { play(ticket); return; }
+    if (stage.dataset.state === 'playing') { play(); return; }
     stage.dataset.state = 'loading';
-    if (optedIn || mobileAuto) { play(ticket); return; }
+    if (optedIn || mobileAuto) { play(); return; }
     const quickPreview = inVideo && document.documentElement.dataset.view === 'carousel';
-    const dwell = quickPreview ? 240 : (dissolve ? 180 : 1000);
-    timer = setTimeout(() => play(ticket), dwell);
+    const dwell = quickPreview ? 240 : (dissolve ? 180 : 300);
+    timer = setTimeout(play, dwell);
     render();
   }
   registerMobilePreview(stage, {
@@ -132,21 +119,16 @@ document.querySelectorAll('.work-film-demo:not([data-showroom-preview])').forEac
     }
     sync();
   });
-  const fail = () => {
-    failed = true;
-    stage.setAttribute('aria-label', `${stage.closest('.pcard').querySelector('h3').textContent}：预览暂不可用`);
-    toggle.disabled = true;
-    sync();
-  };
-  video.addEventListener('error', fail);
-  video.querySelector('source').addEventListener('error', fail);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting && entry.intersectionRatio >= .45;
+    if (visible && !reduced.matches && !stage.hasAttribute('aria-hidden')) player.prepare();
+    if (visible && stage.matches(':hover')) enterPreview();
     sync();
   }, { threshold: [0, .45] }).observe(stage);
   document.addEventListener('visibilitychange', sync);
   hover.addEventListener('change', () => { pointerInside = false; optedIn = false; sync(); });
   window.addEventListener('blur', () => { pointerInside = false; optedIn = false; sync(); });
+  window.addEventListener('focus', () => { if (stage.matches(':hover')) enterPreview(); });
   reduced.addEventListener('change', () => { optedIn = false; sync(); });
   if (viewer) new MutationObserver(sync).observe(viewer, { attributes: true, attributeFilter: ['open'] });
   render();

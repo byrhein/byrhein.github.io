@@ -1,4 +1,5 @@
 import { claimMobilePreview, mobilePreview, registerMobilePreview } from './mobile-preview.js';
+import { previewPlayer } from './preview-player.js';
 
 const stage = document.querySelector('.video-demo');
 if (stage) {
@@ -7,8 +8,19 @@ if (stage) {
   const replay = stage.querySelector('.video-replay');
   const label = stage.querySelector('.video-label');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false, userPaused = false, motionOptIn = false, failed = false;
-  let revision = 0, mobileAuto = false;
+  let visible = false, userPaused = false, motionOptIn = false, mobileAuto = false;
+  const originalLabel = label.textContent;
+  const player = previewPlayer(video, () => {
+    delete stage.dataset.failed;
+    label.textContent = originalLabel;
+    render();
+  }, () => {
+    userPaused = true;
+    stage.dataset.failed = 'true';
+    label.textContent = '预览加载失败 · 点击重试';
+    if (mobilePreview.matches) claimMobilePreview(stage, false);
+    render();
+  });
   video.muted = true;
 
   function render() {
@@ -18,23 +30,16 @@ if (stage) {
     toggle.setAttribute('aria-pressed', String(userPaused));
     stage.dataset.active = String(!paused);
   }
-  async function sync() {
-    const ticket = ++revision;
+  function sync() {
     const inView = document.documentElement.dataset.view !== 'carousel' || stage.closest('.current');
-    const active = (!mobilePreview.matches || mobileAuto || motionOptIn) && inView && visible && !document.hidden && !userPaused && !failed && (!reduced.matches || motionOptIn);
+    const active = (!mobilePreview.matches || mobileAuto || motionOptIn) && inView && visible && !document.hidden && !userPaused && (!reduced.matches || motionOptIn);
     if (!active) {
-      video.pause();
+      player.pause();
       if (mobilePreview.matches && !motionOptIn && video.readyState) video.currentTime = 0;
       render();
       return;
     }
-    try { await video.play(); }
-    catch {
-      if (ticket !== revision) return;
-      userPaused = true;
-      if (mobilePreview.matches) claimMobilePreview(stage, false);
-    }
-    if (ticket === revision) render();
+    if (video.paused) player.play();
   }
   registerMobilePreview(stage, {
     start() {
@@ -73,15 +78,6 @@ if (stage) {
   });
   video.addEventListener('play', render);
   video.addEventListener('pause', render);
-  const fail = () => {
-    failed = true;
-    stage.dataset.failed = 'true';
-    label.textContent = '预览暂不可用 · 可查看完整影片';
-    toggle.disabled = replay.disabled = true;
-    sync();
-  };
-  video.addEventListener('error', fail);
-  video.querySelector('source').addEventListener('error', fail);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();

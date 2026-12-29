@@ -2,6 +2,7 @@
 // https://showheyohtaki.github.io/motion-prompt/#092
 import { sampleFilmColor } from './film-color.js';
 import { filmFormats, selectFilm } from './film-quality.js';
+import { compatibleStream, limitedConnection } from './preview-player.js';
 const dialog = document.querySelector('#film-viewer');
 const cards = document.querySelectorAll('.work-section .pcard:has(.work-film-demo)');
 if (dialog && cards.length && typeof dialog.showModal === 'function') {
@@ -19,7 +20,7 @@ if (dialog && cards.length && typeof dialog.showModal === 'function') {
   let busy = false, closeRequested = false, opener, scrollXBefore, scrollYBefore, overflowBefore;
   let scrollBehaviorBefore;
   let playbackRevision = 0, openingRevision = 0;
-  let sources, available, currentFormat;
+  let sources, available, currentFormat, adaptive4K;
   let resumeAt = 0, bufferingTimer = 0, lastFrameCheck;
   let waitingSince, recentWaits = [];
 
@@ -56,7 +57,9 @@ if (dialog && cards.length && typeof dialog.showModal === 'function') {
     const ticket = ++playbackRevision;
     playButton.hidden = true;
     try {
-      await film.play();
+      const started = film.play();
+      if (film.readyState < 3) watchBuffer();
+      await started;
       if (ticket !== playbackRevision && !dialog.open) film.pause();
     } catch {
       if (ticket === playbackRevision && dialog.open && !closeRequested && error.hidden) playButton.hidden = false;
@@ -75,7 +78,8 @@ if (dialog && cards.length && typeof dialog.showModal === 'function') {
     error.hidden = true;
     if (currentFormat && (film.readyState || film.currentTime > 0)) resumeAt = film.currentTime;
     currentFormat = format;
-    quality.options[0].textContent = format === 'hd' ? '自动 · 1080p' : '自动 · 4K';
+    const labels = { original: '原画', hd: '1080p', stream: '流畅' };
+    quality.options[0].textContent = '自动 · ' + (labels[format] || '4K');
     film.src = sources[format];
     if (resume && !busy && !document.hidden) play();
   }
@@ -83,34 +87,46 @@ if (dialog && cards.length && typeof dialog.showModal === 'function') {
     quality.hidden = true;
     resumeAt = 0;
     fallback.href = card.dataset.hdFilm || link.href;
-    if (!card.dataset.hdFilm) {
-      if (film.src !== link.href || film.error) film.src = link.href;
-      film.currentTime = 0;
-      return;
-    }
-    const formats = await filmFormats(film);
+    adaptive4K = Boolean(card.dataset.hdFilm);
+    const formats = adaptive4K ? await filmFormats(film) : [];
     if (revision !== openingRevision || closeRequested || !dialog.open) return;
-    sources = { hevc: card.dataset.hevcFilm, avc: link.href, hd: card.dataset.hdFilm };
-    film.crossOrigin = 'anonymous';
-    film.preload = 'metadata';
+    sources = { original: link.href, hevc: card.dataset.hevcFilm, avc: link.href, hd: card.dataset.hdFilm };
+    sources.stream = compatibleStream(film, card.dataset.filmFallback, true);
+    if (adaptive4K) film.crossOrigin = 'anonymous';
+    film.preload = 'auto';
     available = formats.filter(format => sources[format.id]);
     quality.value = 'auto';
-    quality.options[1].disabled = !available.length;
-    quality.hidden = false;
-    changeQuality(selectFilm(available, 'auto'), false);
+    quality.options[1].disabled = adaptive4K && !available.length;
+    quality.options[1].textContent = adaptive4K ? '4K · 60 fps' : '原画';
+    quality.options[2].hidden = !adaptive4K;
+    quality.options[3].hidden = !sources.stream;
+    quality.hidden = !adaptive4K && !sources.stream;
+    changeQuality(preferredFormat(), false);
+  }
+  function preferredFormat() {
+    if (quality.value === 'stream') return 'stream';
+    if (quality.value === 'auto' && sources.stream) {
+      if (limitedConnection() || !film.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')) return 'stream';
+    }
+    return adaptive4K ? selectFilm(available, quality.value) : 'original';
   }
   quality.addEventListener('change', () => {
-    if (sources) changeQuality(selectFilm(available, quality.value), !film.paused);
+    if (sources) changeQuality(preferredFormat(), !film.paused || Boolean(film.error));
   });
   film.addEventListener('loadedmetadata', () => {
     if (resumeAt > 0) film.currentTime = Math.min(resumeAt, film.duration);
     resumeAt = 0;
   });
+  function lowerFormat() {
+    if (!sources || currentFormat === 'stream') return null;
+    if (adaptive4K && currentFormat !== 'hd') return 'hd';
+    return sources.stream && 'stream';
+  }
   function canAdapt() {
-    return sources && quality.value === 'auto' && currentFormat !== 'hd'
+    return quality.value === 'auto' && lowerFormat()
       && !film.paused && !closeRequested && !document.hidden;
   }
-  film.addEventListener('waiting', () => {
+  function watchBuffer() {
     if (!canAdapt() || bufferingTimer) return;
     waitingSince = Date.now();
     // Count only stalls that will still fall inside the 20 s window at downgrade.
@@ -122,18 +138,20 @@ if (dialog && cards.length && typeof dialog.showModal === 'function') {
     }
     bufferingTimer = setTimeout(() => {
       bufferingTimer = 0;
-      if (canAdapt() && film.readyState < 3) changeQuality('hd', true);
+      if (canAdapt() && film.readyState < 3) changeQuality(lowerFormat(), true);
     }, Math.max(0, remaining));
-  });
+  }
+  film.addEventListener('waiting', watchBuffer);
   film.addEventListener('playing', () => {
     if (!bufferingTimer) return;
     recentWaits.unshift({ start: waitingSince, end: Date.now() });
     clearTimeout(bufferingTimer);
     bufferingTimer = 0;
   });
-  for (const event of ['pause', 'ended', 'emptied', 'seeking']) {
-    film.addEventListener(event, resetBuffering);
-  }
+  // A previous source can queue pause/emptied after the next play() has started.
+  film.addEventListener('pause', () => { if (film.paused) resetBuffering(); });
+  film.addEventListener('ended', resetBuffering);
+  film.addEventListener('play', () => { if (film.readyState < 3) watchBuffer(); });
   film.addEventListener('timeupdate', () => {
     if (!canAdapt() || film.seeking || !film.getVideoPlaybackQuality) return;
     const sample = film.getVideoPlaybackQuality();
@@ -142,7 +160,7 @@ if (dialog && cards.length && typeof dialog.showModal === 'function') {
     if (frames < 180) return;
     const drops = sample.droppedVideoFrames - lastFrameCheck.droppedVideoFrames;
     lastFrameCheck = sample;
-    if (drops > frames * .12) changeQuality('hd', true);
+    if (drops > frames * .12) changeQuality(lowerFormat(), true);
   });
   async function close() {
     if (!dialog.open) return;
@@ -213,11 +231,11 @@ if (dialog && cards.length && typeof dialog.showModal === 'function') {
   playButton.addEventListener('click', play);
   film.addEventListener('error', () => {
     if (!dialog.open || closeRequested || !film.error) return;
-    if (sources && currentFormat && currentFormat !== 'hd') {
+    if (lowerFormat()) {
       available = available.filter(format => format.id !== currentFormat);
-      quality.options[1].disabled = !available.length;
-      if (!available.length) quality.value = 'auto';
-      changeQuality(selectFilm(available, quality.value), true);
+      quality.options[1].disabled = adaptive4K && !available.length;
+      quality.value = 'auto';
+      changeQuality(lowerFormat(), true);
       return;
     }
     error.hidden = false;
