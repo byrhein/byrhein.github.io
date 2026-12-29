@@ -2,7 +2,7 @@
 // https://showheyohtaki.github.io/motion-prompt/#092
 import { sampleFilmColor } from './film-color.js';
 import { filmFormats, selectFilm } from './film-quality.js';
-import { compatibleStream, limitedConnection } from './preview-player.js';
+import { compatibleStream, limitedConnection } from './preview-player.js?v=media-recovery-2';
 const dialog = document.querySelector('#film-viewer');
 const cards = document.querySelectorAll('.work-section .pcard:has(.work-film-demo)');
 if (dialog && cards.length && typeof dialog.showModal === 'function') {

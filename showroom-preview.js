@@ -1,7 +1,7 @@
 import { claimMobilePreview, mobilePreview, registerMobilePreview } from './mobile-preview.js';
 
 import { revealShowroom } from './showroom-reveal.js';
-import { previewPlayer } from './preview-player.js';
+import { previewPlayer } from './preview-player.js?v=media-recovery-2';
 
 const stage = document.querySelector('[data-showroom-preview]');
 if (stage) {

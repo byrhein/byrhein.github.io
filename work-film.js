@@ -1,5 +1,5 @@
 import { claimMobilePreview, mobilePreview, registerMobilePreview } from './mobile-preview.js';
-import { previewPlayer } from './preview-player.js';
+import { previewPlayer } from './preview-player.js?v=media-recovery-2';
 
 document.querySelectorAll('.work-film-demo:not([data-showroom-preview])').forEach(stage => {
   const video = stage.querySelector('video');
